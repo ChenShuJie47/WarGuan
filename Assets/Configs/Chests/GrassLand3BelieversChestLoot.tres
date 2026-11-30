@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ChestLootTable" load_steps=6 format=3 uid="uid://bdn0lsqnlv2ly"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ChestLootEntry.gd" id="1_i38u5"]
+[ext_resource type="Script" path="res://Scripts/Resources/ChestLootTable.gd" id="2_pyi0p"]
+
+[sub_resource type="Resource" id="Loot_coin_5"]
+script = ExtResource("1_i38u5")
+coin_amount = 5
+amount_min = 8
+amount_max = 12
+guaranteed = true
+
+[sub_resource type="Resource" id="Loot_coin_20"]
+script = ExtResource("1_i38u5")
+coin_amount = 20
+amount_min = 6
+amount_max = 8
+guaranteed = true
+
+[sub_resource type="Resource" id="Resource_i38u5"]
+script = ExtResource("1_i38u5")
+coin_amount = 50
+metadata/_custom_type_script = "uid://xrjn7lji7juh"
+
+[resource]
+script = ExtResource("2_pyi0p")
+id = &"grassland3_believers_chest"
+entries = Array[ExtResource("1_i38u5")]([SubResource("Loot_coin_5"), SubResource("Loot_coin_20"), SubResource("Resource_i38u5")])

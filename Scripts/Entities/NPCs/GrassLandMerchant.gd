@@ -29,13 +29,8 @@ class_name GrassLandMerchant
 @export var no_purchase_sfx: AudioStream
 
 @export_category("商品")
-## 商品表：[{ item_id, item_name, price }]。对话文件里用 npc.get_item_price(id) / npc.get_item_name(id) 取用。
-## item_id = "map" 是特殊商品：买下后解锁地图能力（Global.unlock_ability("map")）。
-@export var shop_items: Array[Dictionary] = [
-	{"item_id": "potion_speed", "item_name": "加速药水", "price": 50},
-	{"item_id": "potion_gravity", "item_name": "重力药水", "price": 150},
-	{"item_id": "map", "item_name": "地图", "price": 200},
-]
+## 商品表由场景 Inspector 配置；每项支持 item_id / item_name / price / stock / ability_id。
+@export var shop_items: Array[Dictionary] = []
 
 ## 地图商品的价格（对话里也直接用 npc.map_price 读）
 @export var map_price: int = 200
@@ -100,22 +95,12 @@ func _on_dialogue_ended():
 
 ## 取商品价格；找不到返回 0
 func get_item_price(item_id: String) -> int:
-	for item: Dictionary in shop_items:
-		if str(item.get("item_id", "")) == item_id:
-			return int(item.get("price", 0))
-	if item_id == "map":
-		return map_price
-	return 0
+	return MerchantInventoryService.get_item_price(shop_items, npc_id, item_id)
 
 
 ## 取商品名；找不到返回 item_id 本身
 func get_item_name(item_id: String) -> String:
-	for item: Dictionary in shop_items:
-		if str(item.get("item_id", "")) == item_id:
-			return str(item.get("item_name", item_id))
-	if item_id == "map":
-		return "地图"
-	return item_id
+	return MerchantInventoryService.get_item_name(shop_items, item_id)
 
 
 ## 玩家的钱够不够买这件商品
@@ -124,33 +109,26 @@ func can_afford(item_id: String) -> bool:
 		return false
 	return Global.player_coins >= get_item_price(item_id)
 
+## 商品是否仍可购买。唯一系统道具与能力不会重复出售。
+func is_item_available(item_id: String) -> bool:
+	return MerchantInventoryService.is_item_available(shop_items, npc_id, item_id)
+
 
 ## 地图是否还没买过（买了就不再卖）
 func map_available() -> bool:
-	if Global == null:
-		return false
-	if Global.has_method("is_ability_unlocked"):
-		return not bool(Global.call("is_ability_unlocked", "map"))
-	return not bool(Global.unlocked_abilities.get("map", false))
+	return is_item_available("map")
 
 
 ## 买一件商品：扣钱 → 生效 → 播购买音效 → 播一遍 HAPPY。
 ## 返回 true 表示成交。对话文件里只需要 `do npc.purchase("map")`（或 `if npc.purchase(...)`）。
 func purchase(item_id: String) -> bool:
-	if not can_afford(item_id):
+	if not is_item_available(item_id) or not can_afford(item_id):
 		AudioManager.play_stream_sfx(no_purchase_sfx)
 		return false
-	var price: int = get_item_price(item_id)
-	if Global.has_method("spend_coins"):
-		Global.call("spend_coins", price)
-	else:
-		Global.player_coins -= price
-	# 「地图」是能力商品，其它商品暂时只记一笔（后续要做实际效果就加在这里）
-	if item_id == "map":
-		if Global.has_method("unlock_ability"):
-			Global.call("unlock_ability", "map")
-		else:
-			Global.unlocked_abilities["map"] = true
+	var result: Dictionary = MerchantInventoryService.purchase(shop_items, npc_id, item_id)
+	if not bool(result.get("ok", false)):
+		AudioManager.play_stream_sfx(no_purchase_sfx)
+		return false
 	_purchased = true
 	AudioManager.play_stream_sfx(purchase_success_sfx)
 	play_happy_once()

@@ -217,7 +217,7 @@ position = Vector2(-1277, -128)
 
 [node name="Coin" parent="Coins" instance=ExtResource("13_88p46")]
 position = Vector2(-1510, -120)
-coin_value = 150
+coin_value = 20
 
 [node name="Doors" type="Node2D" parent="."]
 

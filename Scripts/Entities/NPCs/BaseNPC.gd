@@ -1,16 +1,32 @@
 extends Area2D
 class_name BaseNPC
 
+enum AutoWalkFacingMode {
+	FORCE_LEFT,
+	FORCE_RIGHT,
+}
+
 ## NPC 唯一标识符（TaskManager 按它统计对话次数，子类一般在 _ready 里写死）
 var npc_id: String = ""
 
 @export_category("对话")
 ## 对话资源（.dialogue）；为空时交互不做任何事
 @export var dialogue_resource: DialogueResource
+## 默认对话起始标题；普通 NPC 无需再写脚本覆盖交互入口。
+@export var default_dialogue_title: String = "start"
 ## 对话气泡场景；留空时自动使用 ScenePaths.UI_MY_BALLOON
 @export var balloon_scene: PackedScene
 ## 只允许交互一次：第一次对话结束后不再响应交互提示
 @export var interact_once: bool = false
+
+@export_category("交互走位")
+## 交互时是否先让玩家横向走到碰撞区中心。
+@export var auto_walk_to_interaction_center: bool = true
+## 自动走位结束时强制玩家朝向。只有明确的左右方向，避免依赖不可靠的相对位置猜测。
+@export_enum("强制向左", "强制向右")
+var auto_walk_facing_mode: int = AutoWalkFacingMode.FORCE_LEFT
+## 自动走位超时（秒）。
+@export_range(0.15, 5.0, 0.05) var auto_walk_timeout: float = 1.6
 
 @export_category("音效")
 ## 交互音效候选：玩家与之交互时随机抽一个播一次
@@ -33,6 +49,7 @@ var npc_id: String = ""
 
 @onready var animated_sprite = $AnimatedSprite2D if has_node("AnimatedSprite2D") else null
 @onready var interaction_prompt = $InteractionPrompt if has_node("InteractionPrompt") else null
+@onready var interaction_collision: CollisionShape2D = get_node_or_null("CollisionShape2D") as CollisionShape2D
 
 var player_in_range: bool = false
 var has_interacted: bool = false
@@ -55,6 +72,7 @@ var _turn_cooldown_timer: float = 0.0
 var _turning: bool = false
 ## 缓存的玩家引用，避免每个启用“看向玩家”的 NPC 每帧做组查询。
 var _cached_player: Node2D = null
+var _interaction_starting: bool = false
 
 func _ready():
 	# 朝向玩家：初始朝向由导出决定
@@ -72,6 +90,10 @@ func _ready():
 		body_exited.connect(_on_body_exited)
 	if interaction_prompt:
 		interaction_prompt.visible = false
+		var prompt_sprite: Sprite2D = interaction_prompt as Sprite2D
+		if prompt_sprite != null and prompt_sprite.texture == null:
+			prompt_sprite.texture = load(ScenePaths.UI_INTERACTION_PROMPT)
+			prompt_sprite.region_enabled = false
 	_play_default_idle()
 	# 房间/场景正在装配子节点时不能直接 add_child；延迟到本帧树结构稳定后预热。
 	_prewarm_interaction.call_deferred()
@@ -99,6 +121,8 @@ func _process(delta):
 
 ## 尝试与 NPC 交互（子类可覆盖）
 func try_interact():
+	if _interaction_starting:
+		return
 	if not player_in_range:
 		return
 	
@@ -112,21 +136,33 @@ func try_interact():
 	
 	if interact_once and has_interacted:
 		return
-	
-	_face_player_towards_self()
-	_start_interaction()
 
-## 交互开始时让玩家面朝本 NPC（左右由 NPC 与玩家的相对位置决定）
-func _face_player_towards_self() -> void:
+	_interaction_starting = true
+	if interaction_prompt:
+		interaction_prompt.visible = false
+	var player: Node = _get_facing_player()
+	if auto_walk_to_interaction_center and player != null and player.has_method("start_npc_autowalk_to_x"):
+		var target_x: float = interaction_collision.global_position.x if interaction_collision != null else global_position.x
+		var should_face_right: bool = _resolve_auto_walk_facing_right()
+		var moving: bool = bool(player.start_npc_autowalk_to_x(target_x, should_face_right, auto_walk_timeout))
+		if moving:
+			while is_instance_valid(player) and bool(player.get("npc_autowalk_active")):
+				await get_tree().physics_frame
+		_apply_player_facing(should_face_right)
+	_start_interaction()
+	_interaction_starting = false
+
+## 自动走位只使用明确配置的左右方向。
+func _resolve_auto_walk_facing_right() -> bool:
+	return auto_walk_facing_mode == AutoWalkFacingMode.FORCE_RIGHT
+
+func _apply_player_facing(right: bool) -> void:
 	var player: Node = _get_facing_player()
 	if player == null:
 		return
-	var offset_x: float = global_position.x - player.global_position.x
-	if absf(offset_x) < 1.0:
-		return
-	player.is_facing_right = offset_x > 0.0
+	player.is_facing_right = right
 	if player.animated_sprite:
-		player.animated_sprite.flip_h = not player.is_facing_right
+		player.animated_sprite.flip_h = not right
 
 func _start_interaction():
 	owns_dialogue = true
@@ -149,8 +185,14 @@ func _start_interaction():
 		push_error("BaseNPC: 无法创建对话气泡")
 		return
 	
-	if balloon.has_method("set_dialogue"):
-		balloon.set_dialogue(dialogue_resource, self)
+	if balloon.has_method("start") and dialogue_resource != null:
+		var player: Node = _get_facing_player()
+		balloon.start(dialogue_resource, default_dialogue_title, [{
+			"npc": self,
+			"player": player,
+			"global": Global,
+			"task_manager": task_manager,
+		}])
 	
 	if interaction_prompt:
 		interaction_prompt.visible = false

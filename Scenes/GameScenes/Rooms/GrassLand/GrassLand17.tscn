@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=4 uid="uid://bg0st0ge4s6w8"]
+[gd_scene load_steps=32 format=4 uid="uid://bg0st0ge4s6w8"]
 
 [ext_resource type="Script" uid="uid://driejj5w0waqn" path="res://Scripts/GameScenes/Room.gd" id="1_5d5cc"]
 [ext_resource type="AudioStream" uid="uid://chuvp6gn40l48" path="res://Assets/Audios/BGM/蔚蓝云.ogg" id="2_g5kb2"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://mo1ocmwpw2k6" path="res://Assets/Textures/Backgrounds/通用白色背景.png" id="5_g5kb2"]
 [ext_resource type="TileSet" uid="uid://dyotdceb6nd54" path="res://Assets/Textures/Tiles/GrassLand/Tres/草原瓦片集.tres" id="6_04sm7"]
 [ext_resource type="TileSet" uid="uid://bcepqj28nsvep" path="res://Assets/Textures/Tiles/GrassLand/Tres/草原物块瓦片集.tres" id="7_runeu"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/NPCs/LittleRed.tscn" id="9_q7swy"]
 [ext_resource type="AudioStream" uid="uid://1lx02c28r58j" path="res://Assets/Audios/SFX/Notes/match_synth_1.wav" id="10_g5kb2"]
 [ext_resource type="TileSet" uid="uid://ddmqsmr1batw4" path="res://Assets/Textures/Tiles/GrassLand/Tres/草原背景瓦片集.tres" id="10_gg4ro"]
 [ext_resource type="AudioStream" uid="uid://bqpqfd1hb2pl3" path="res://Assets/Audios/SFX/Instances/敲钟.wav" id="11_gg4ro"]
@@ -29,7 +30,6 @@
 [ext_resource type="Resource" uid="uid://cemm2ey8ml5dd" path="res://Assets/Configs/ManiacStages/ManiacStage4Config.tres" id="37_c4"]
 [ext_resource type="Resource" uid="uid://c14j7lbkiqemc" path="res://Assets/Configs/ManiacStages/ManiacStage5Config.tres" id="38_c5"]
 [ext_resource type="Resource" uid="uid://dwo5albmahk4i" path="res://Assets/Configs/ManiacStages/ManiacStage6Config.tres" id="39_c6"]
-
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qqk48"]
 
@@ -95,6 +95,9 @@ tile_set = ExtResource("7_runeu")
 tile_set = ExtResource("10_gg4ro")
 
 [node name="NPCs" type="Node2D" parent="."]
+
+[node name="LittleRed" parent="NPCs" instance=ExtResource("9_q7swy")]
+position = Vector2(384, 168)
 
 [node name="ManiacNPC" parent="NPCs" instance=ExtResource("30_maniac")]
 position = Vector2(230, 176)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://cyapwq01heeiv"]
 
 [ext_resource type="Script" uid="uid://bmewalhakcwxt" path="res://Scripts/Instances/HurtBoxs/HurtBox.gd" id="1_nj85i"]
-[ext_resource type="Texture2D" uid="uid://dc0oanywnkxd" path="res://Assets/Textures/Instances/GrassLand/机关铁锤.png" id="2_nj85i"]
+[ext_resource type="Texture2D" uid="uid://dc0oanywnkxd" path="res://Assets/Textures/Instances/HurtBoxs/机关铁锤.png" id="2_nj85i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2ege3"]
 atlas = ExtResource("2_nj85i")

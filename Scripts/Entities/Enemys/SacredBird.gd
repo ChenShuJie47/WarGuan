@@ -11,6 +11,7 @@ class_name SacredBird
 
 ## 召唤物组名（用于统计场上存活召唤物）
 const MINION_GROUP: StringName = &"sacred_bird_minion"
+const NEST_EVENT_ID: StringName = &"grassland_nest_egg_placed"
 
 ## ── 神鸟·召唤 ──
 @export_category("神鸟·召唤")
@@ -46,6 +47,8 @@ const MINION_GROUP: StringName = &"sacred_bird_minion"
 @export_category("神鸟·出现控制")
 ## 预留：该进度标记被置位后此神鸟不再出现（需未来 ProgressManager.has_flag；留空=总是出现）
 @export var disappear_progress_flag: String = ""
+## 存档事件已经完成后仍需要保留的演出型神鸟（鸟巢安全形态）。
+@export var ignore_nest_event: bool = false
 
 ## 是否已处于“召唤周期”中（发现玩家）
 var _summon_engaged: bool = false
@@ -58,8 +61,19 @@ var _first_effect_done: bool = false
 
 
 func _ready() -> void:
+	add_to_group("sacred_bird")
+	if not ignore_nest_event and Global.world_events.has(String(NEST_EVENT_ID)):
+		queue_free()
+		return
+	if not ignore_nest_event and EventBus != null and EventBus.instance != null:
+		if not EventBus.instance.world_event_activated.is_connected(_on_world_event_activated):
+			EventBus.instance.world_event_activated.connect(_on_world_event_activated)
 	super()
 	if _is_disabled_by_progress():
+		queue_free()
+
+func _on_world_event_activated(event_id: StringName, _context: Dictionary) -> void:
+	if not ignore_nest_event and event_id == NEST_EVENT_ID:
 		queue_free()
 
 

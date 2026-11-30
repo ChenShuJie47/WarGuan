@@ -136,7 +136,7 @@ end_offset = Vector2(512, 0)
 
 [node name="Coin" parent="Coins" instance=ExtResource("12_ocqf4")]
 position = Vector2(-158, -360)
-coin_value = 150
+coin_value = 50
 
 [node name="Doors" type="Node2D" parent="."]
 

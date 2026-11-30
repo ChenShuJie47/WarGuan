@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ItemData.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Instances/JumpBoxs/1.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="3"]
+atlas = ExtResource("2")
+region = Rect2(32, 0, 16, 16)
+
+[resource]
+script = ExtResource("1")
+id = "quest_giant_bird_egg"
+display_name = "巨型鸟蛋"
+description = "巨大而温暖的鸟蛋。可以卖给草原富豪，也可以放回鸟巢。"
+icon = SubResource("3")
+category = 1
+max_stack = 9
+is_unique = false
+show_on_map = false
+region = "草原"

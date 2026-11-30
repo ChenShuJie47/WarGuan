@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bxb0bp8axrwdv"
+path="res://.godot/imported/SupremeWisdom.dialogue-2d62eb62d27e72e7299793ce826d017d.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/SupremeWisdom.dialogue"
+dest_files=["res://.godot/imported/SupremeWisdom.dialogue-2d62eb62d27e72e7299793ce826d017d.tres"]
+
+[params]
+
+defaults=true

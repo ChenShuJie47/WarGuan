@@ -606,6 +606,10 @@ func _on_game_setting_button_pressed():
 	
 	_open_game_setting_menu()
 
+## 玩家屋笔记本入口使用现有面板，避免另开一套暂停/暗化路径。
+func open_notebook() -> void:
+	_open_game_setting_menu()
+
 func _open_game_setting_menu():
 	if game_setting_instance != null:
 		return

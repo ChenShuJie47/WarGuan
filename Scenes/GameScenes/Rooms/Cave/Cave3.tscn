@@ -122,6 +122,11 @@ position = Vector2(64, -208)
 checkpoint_id = "3"
 belongs_to_room = "Cave3"
 
+[node name="4" parent="DynamicCheckpoints" instance=ExtResource("15_wkkvb")]
+position = Vector2(40, 16)
+checkpoint_id = "4"
+belongs_to_room = "Cave3"
+
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="c2c3" parent="Doors" instance=ExtResource("16_re42s")]

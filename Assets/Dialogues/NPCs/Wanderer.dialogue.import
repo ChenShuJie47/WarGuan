@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cakibcq1yjeg4"
+path="res://.godot/imported/Wanderer.dialogue-065a8404cdcb2d4baef1c7a2823b0301.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/Wanderer.dialogue"
+dest_files=["res://.godot/imported/Wanderer.dialogue-065a8404cdcb2d4baef1c7a2823b0301.tres"]
+
+[params]
+
+defaults=true

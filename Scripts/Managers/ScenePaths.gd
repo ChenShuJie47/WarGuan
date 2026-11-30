@@ -37,6 +37,21 @@ const UI_SCENES_SCRIPT_DIR = UI_SCRIPT_DIR + "/ScenesUI"
 ## UI 动效脚本（按钮动效 / 动效总线）
 const UI_FX_SCRIPT_DIR = UI_SCRIPT_DIR + "/UIFx"
 
+## 配置资源根目录
+const CONFIG_DIR = "res://Assets/Configs"
+## 道具、能力、任务与宝箱配置目录
+const ITEM_CONFIG_DIR = CONFIG_DIR + "/Items"
+const ABILITY_CONFIG_DIR = CONFIG_DIR + "/Abilities"
+const QUEST_CONFIG_DIR = CONFIG_DIR + "/Quests"
+const CHEST_CONFIG_DIR = CONFIG_DIR + "/Chests"
+
+## 道具系统配置资源
+const ITEM_CATALOG = ITEM_CONFIG_DIR + "/ItemCatalog.tres"
+const ABILITY_CATALOG = ABILITY_CONFIG_DIR + "/AbilityCatalog.tres"
+const QUEST_CATALOG = QUEST_CONFIG_DIR + "/QuestCatalog.tres"
+const DEFAULT_CHEST_APPEARANCE = CHEST_CONFIG_DIR + "/DefaultChestAppearance.tres"
+const DEFAULT_CHEST_LOOT_TABLE = CHEST_CONFIG_DIR + "/DefaultChestLootTable.tres"
+
 
 # ============================================
 # UI 覆盖层规范脚本（黑幕 alpha / 世界亮度 / 过渡时长）
@@ -78,6 +93,8 @@ const UI_MAP = UI_GAME_DIR + "/MapUI.tscn"
 const UI_TELEPORT_PANEL = UI_GAME_DIR + "/TeleportPanel.tscn"
 ## 竞速 HUD
 const UI_RACE_HUD = UI_GAME_DIR + "/RaceHUD.tscn"
+## 场景中可交互物体的统一提示纹理
+const UI_INTERACTION_PROMPT = "res://Assets/Textures/UIs/InstanceUIs/交互提示.png"
 
 ## 全屏黑幕 / 遮罩（Autoload DarkOverlay 的场景，挂在 Managers 下而不是 UI 下）
 const UI_DARK_OVERLAY = SCENES_DIR + "/Managers/DarkOverlay.tscn"
@@ -91,12 +108,46 @@ const PLAYER_UI = PLAYER_UI_DIR + "/PlayerUI.tscn"
 const PLAYER_AFTERIMAGE = SCENES_DIR + "/Instances/ObjectPools/Afterimage.tscn"
 
 # ============================================
+# 道具系统实例场景
+# ============================================
+const INSTANCE_ITEMS_DIR = SCENES_DIR + "/Instances/Items"
+const INSTANCE_CHESTS_DIR = SCENES_DIR + "/Instances/Chests"
+const INSTANCE_HOUSE_DIR = SCENES_DIR + "/Instances/House"
+const WORLD_ITEM_PICKUP = INSTANCE_ITEMS_DIR + "/WorldItemPickup.tscn"
+const COIN = INSTANCE_ITEMS_DIR + "/Coin.tscn"
+const HEALTH_UPGRADE_ITEM = INSTANCE_ITEMS_DIR + "/HealthUpgradeItem.tscn"
+const ABILITY_ITEM_PICKUP = INSTANCE_ITEMS_DIR + "/AbilityItemPickup.tscn"
+const INTERACT_ITEM_PICKUP = INSTANCE_ITEMS_DIR + "/InteractItemPickup.tscn"
+const GLOWING_BEAD_PICKUP = INSTANCE_ITEMS_DIR + "/GlowingBeadPickup.tscn"
+const WIND_HEART_PICKUP = INSTANCE_ITEMS_DIR + "/WindHeartPickup.tscn"
+const GIANT_BIRD_EGG_PICKUP = INSTANCE_ITEMS_DIR + "/GiantBirdEggPickup.tscn"
+const RED_FLOWER_PICKUP = INSTANCE_ITEMS_DIR + "/RedFlowerPickup.tscn"
+const CHEST = INSTANCE_CHESTS_DIR + "/Chest.tscn"
+const COIN_BURST_EFFECT = INSTANCE_CHESTS_DIR + "/CoinBurstEffect.tscn"
+const DISPLAY_SLOT = INSTANCE_HOUSE_DIR + "/DisplaySlot.tscn"
+const ROOM_ACCESS_GATE = INSTANCE_HOUSE_DIR + "/RoomAccessGate.tscn"
+const NOTEBOOK_ENTRY = INSTANCE_HOUSE_DIR + "/NotebookEntry.tscn"
+const BIRD_NEST = INSTANCE_HOUSE_DIR + "/BirdNest.tscn"
+
+# ============================================
 # NPC 场景
 # ============================================
 const NPC_DIR = SCENES_DIR + "/Entities/NPCs"
 const NPC_MANIAC = NPC_DIR + "/Maniac.tscn"
 const NPC_MERCHANT = NPC_DIR + "/Salesclerk.tscn"
-const NPC_MASTER = NPC_DIR + "/Master.tscn"
+const NPC_NINJA_MASTER = NPC_DIR + "/NinjaMaster.tscn"
+const NPC_GRASSLAND_MERCHANT = NPC_DIR + "/GrassLandMerchant.tscn"
+const NPC_WIND_VALLEY_MERCHANT = NPC_DIR + "/WindValleyMerchant.tscn"
+const NPC_WIND_CHILD = NPC_DIR + "/WindChild.tscn"
+const NPC_GRASSLAND_TYCOON = NPC_DIR + "/GrassLandTycoon.tscn"
+const NPC_GRASSLAND_GRANDMA = NPC_DIR + "/GrassLandGrandma.tscn"
+const NPC_LITTLE_RED = NPC_DIR + "/LittleRed.tscn"
+const NPC_CRIMSON_SISTER = NPC_DIR + "/CrimsonSister.tscn"
+const NPC_WOOD = NPC_DIR + "/Wood.tscn"
+const NPC_WANDERER = NPC_DIR + "/Wanderer.tscn"
+const NPC_FIRST_LOVE = NPC_DIR + "/FirstLove.tscn"
+const NPC_SUPREME_WISDOM = NPC_DIR + "/SupremeWisdom.tscn"
+const NPC_DIVINE_POWER = NPC_DIR + "/DivinePower.tscn"
 
 # ============================================
 # 游戏主场景
@@ -165,8 +216,8 @@ func load_maniac() -> PackedScene:
 func load_merchant() -> PackedScene:
 	return load(NPC_MERCHANT) as PackedScene
 
-func load_master() -> PackedScene:
-	return load(NPC_MASTER) as PackedScene
+func load_ninja_master() -> PackedScene:
+	return load(NPC_NINJA_MASTER) as PackedScene
 
 func load_main_game() -> PackedScene:
 	return load(GAME_MAIN) as PackedScene
@@ -242,6 +293,7 @@ const ROOM_PATHS = {
 	"Town5": ROOMS_DIR + "Town/Town5.tscn",
 	"Town6": ROOMS_DIR + "Town/Town6.tscn",
 	"Town7": ROOMS_DIR + "Town/Town7.tscn",
+	"Town8": ROOMS_DIR + "Town/Town8.tscn",
 
 	"SuperMario2": ROOMS_DIR + "SuperMario/SuperMario2.tscn",
 }

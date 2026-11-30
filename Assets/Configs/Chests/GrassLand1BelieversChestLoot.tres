@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ChestLootTable" load_steps=6 format=3 uid="uid://bnfxs3fsgv0iy"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ChestLootTable.gd" id="1_table"]
+[ext_resource type="Script" path="res://Scripts/Resources/ChestLootEntry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="Loot_coin_5"]
+script = ExtResource("2_entry")
+coin_amount = 5
+amount_min = 6
+amount_max = 8
+guaranteed = true
+
+[sub_resource type="Resource" id="Loot_coin_20"]
+script = ExtResource("2_entry")
+coin_amount = 20
+amount_min = 4
+amount_max = 6
+guaranteed = true
+
+[sub_resource type="Resource" id="Loot_rune"]
+script = ExtResource("2_entry")
+item_id = "relic_believers_rune"
+guaranteed = true
+
+[resource]
+script = ExtResource("1_table")
+id = &"grassland1_believers_chest"
+entries = Array[ExtResource("2_entry")]([SubResource("Loot_coin_5"), SubResource("Loot_coin_20"), SubResource("Loot_rune")])

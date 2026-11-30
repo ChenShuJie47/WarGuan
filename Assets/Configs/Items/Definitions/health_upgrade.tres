@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://cappu265r045y"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ItemData.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b81tm65ig1ugg" path="res://Assets/Textures/Instances/Items/health_full.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "health_upgrade"
+display_name = "生命之心"
+icon = ExtResource("2")
+description = "永久增加一点生命上限。"
+region = "世界"
+achievement_id = &"ACH8"

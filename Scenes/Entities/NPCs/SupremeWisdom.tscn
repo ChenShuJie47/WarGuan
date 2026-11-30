@@ -1,0 +1,139 @@
+[gd_scene load_steps=21 format=3 uid="uid://kman0kitexuj"]
+
+[ext_resource type="Script" path="res://Scripts/Entities/NPCs/SimpleDialogueNPC.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bxb0bp8axrwdv" path="res://Assets/Dialogues/NPCs/SupremeWisdom.dialogue" id="2_dialogue"]
+[ext_resource type="PackedScene" uid="uid://f7j6a5p8vguo" path="res://Scenes/UI/GameUI/MyBalloon.tscn" id="3_balloon"]
+[ext_resource type="Texture2D" uid="uid://be5rnxn2mio8g" path="res://Assets/Textures/Entities/NPCs/“睿知”.png" id="4_u7sw4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx0ws"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yru7d"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fvsi"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c54dv"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hoeo2"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5s5hw"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihovi"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wp4a"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7sw4"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t1iw"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fecd"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ego32"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3lau"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xiwp0"]
+atlas = ExtResource("4_u7sw4")
+region = Rect2(320, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vhbp0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qx0ws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yru7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1fvsi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c54dv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hoeo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5s5hw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihovi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wp4a")
+}],
+"loop": true,
+"name": &"IDLE",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7sw4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t1iw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5fecd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ego32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3lau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xiwp0")
+}],
+"loop": false,
+"name": &"TALK",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(96, 52)
+
+[node name="SupremeWisdom" type="Area2D"]
+collision_layer = 64
+script = ExtResource("1_script")
+npc_id_value = "SupremeWisdom"
+dialogue_resource = ExtResource("2_dialogue")
+balloon_scene = ExtResource("3_balloon")
+auto_walk_facing_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vhbp0")
+animation = &"TALK"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(24, 0)
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="InteractionPrompt" type="Sprite2D" parent="."]
+position = Vector2(0, -24)

@@ -15,6 +15,7 @@ static func initialize_on_ready(player: Node) -> void:
 	player.super_dash_unlocked = Global.unlocked_abilities.get("super_dash", false)
 	player.backstep_unlocked = Global.unlocked_abilities.get("backstep", false)
 	player.vertical_dash_unlocked = Global.unlocked_abilities.get("vertical_dash", false)
+	player.set_water_breathing(Global.unlocked_abilities.get("water_breath", false))
 
 	if player.camera_controller and player.camera_controller.has_method("setup"):
 		player.camera_controller.call_deferred("setup", player)
@@ -148,3 +149,7 @@ static func _connect_ability_unlock_signals(player: Node) -> void:
 	if EventBus.instance.vertical_dash_unlocked.is_connected(player._on_vertical_dash_unlocked):
 		EventBus.instance.vertical_dash_unlocked.disconnect(player._on_vertical_dash_unlocked)
 	EventBus.instance.vertical_dash_unlocked.connect(player._on_vertical_dash_unlocked)
+
+	if EventBus.instance.water_breath_unlocked.is_connected(player._on_water_breath_unlocked):
+		EventBus.instance.water_breath_unlocked.disconnect(player._on_water_breath_unlocked)
+	EventBus.instance.water_breath_unlocked.connect(player._on_water_breath_unlocked)

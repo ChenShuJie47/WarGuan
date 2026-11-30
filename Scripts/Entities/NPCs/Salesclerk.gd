@@ -27,6 +27,10 @@ class_name Salesclerk
 ## 生气对话动画
 @export var angry_talk_animation: String = "ANGRY_TALK"
 
+@export_category("商品")
+@export var inventory: Array[Dictionary] = [
+]
+
 # 内部变量
 var current_mood: Moods = Moods.IDLE  # 当前情绪（默认为待机）
 var bought_items: Array[String] = []  # 已购买物品列表
@@ -39,11 +43,7 @@ enum Moods {
 	ANGRY    # 生气状态（对应 ANGRY 动画）
 }
 
-# 商品列表配置
-var inventory: Array[Dictionary] = [
-	{"item_id": "potion_speed", "item_name": "加速药水", "price": 50, "quantity": 99},
-	{"item_id": "potion_gravity", "item_name": "重力药水", "price": 100, "quantity": 99}
-]
+
 
 func _ready():
 	npc_id = "Salesclerk"
@@ -96,6 +96,27 @@ func _get_mood_name() -> String:
 		Moods.IDLE:
 			return "IDLE"
 	return "IDLE"
+
+## 当前商品价格。
+func get_item_price(item_id: String) -> int:
+	return MerchantInventoryService.get_item_price(inventory, npc_id, item_id)
+
+## 当前商品显示名。
+func get_item_name(item_id: String) -> String:
+	return MerchantInventoryService.get_item_name(inventory, item_id)
+
+## 商品是否仍有库存且奖励未重复获得。
+func is_item_available(item_id: String) -> bool:
+	return MerchantInventoryService.is_item_available(inventory, npc_id, item_id)
+
+## 购买商品。成功时发道具/能力信号并播放既有购买反馈。
+func purchase(item_id: String) -> bool:
+	var result: Dictionary = MerchantInventoryService.purchase(inventory, npc_id, item_id)
+	if not bool(result.get("ok", false)):
+		AudioManager.play_stream_sfx(no_purchase_sfx)
+		return false
+	on_purchase_success(item_id)
+	return true
 
 ## 根据情绪开始对话
 func _start_dialogue_with_mood(mood_state: String):

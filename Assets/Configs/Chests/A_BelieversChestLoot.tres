@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ChestLootTable" load_steps=7 format=3 uid="uid://b1octns55v3ow"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ChestLootEntry.gd" id="1_4s440"]
+[ext_resource type="Script" path="res://Scripts/Resources/ChestLootTable.gd" id="2_kvue6"]
+
+[sub_resource type="Resource" id="Loot_coin_5"]
+script = ExtResource("1_4s440")
+coin_amount = 5
+amount_min = 12
+amount_max = 18
+guaranteed = true
+
+[sub_resource type="Resource" id="Loot_coin_20"]
+script = ExtResource("1_4s440")
+coin_amount = 20
+amount_min = 8
+amount_max = 12
+guaranteed = true
+
+[sub_resource type="Resource" id="Resource_4s440"]
+script = ExtResource("1_4s440")
+coin_amount = 50
+amount_min = 6
+amount_max = 8
+metadata/_custom_type_script = "uid://xrjn7lji7juh"
+
+[sub_resource type="Resource" id="Resource_i38u5"]
+script = ExtResource("1_4s440")
+item_id = "relic_believer_note"
+metadata/_custom_type_script = "uid://xrjn7lji7juh"
+
+[resource]
+script = ExtResource("2_kvue6")
+id = &"A_believers_chest"
+entries = Array[ExtResource("1_4s440")]([SubResource("Loot_coin_5"), SubResource("Loot_coin_20"), SubResource("Resource_4s440"), SubResource("Resource_i38u5")])

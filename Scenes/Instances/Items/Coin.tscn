@@ -1,147 +1,34 @@
-[gd_scene load_steps=22 format=3 uid="uid://dvyyx1gsopmfx"]
+[gd_scene load_steps=8 format=3 uid="uid://dvyyx1gsopmfx"]
 
-[ext_resource type="Script" uid="uid://d2jvn2sq2nkpk" path="res://Scripts/Instances/Items/Coin.gd" id="1_58uoq"]
-[ext_resource type="AudioStream" uid="uid://de3qpru0itb7i" path="res://Assets/Audios/SFX/Instances/拾取钱币.wav" id="2_nwgl6"]
-[ext_resource type="Texture2D" uid="uid://cwh1gwfexepw4" path="res://Assets/Textures/Instances/ALL/1.png" id="3_nwgl6"]
+[ext_resource type="Script" uid="uid://d2jvn2sq2nkpk" path="res://Scripts/Instances/Items/Coin.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://de3qpru0itb7i" path="res://Assets/Audios/SFX/Instances/拾取钱币.wav" id="2_sfx"]
+[ext_resource type="Texture2D" uid="uid://d2c5fn4f4xg5s" path="res://Assets/Textures/Instances/Chests/钱币实例.png" id="3_c0osc"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("3_c0osc")
+region = Rect2(0, 0, 16, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6w1vh"]
-size = Vector2(14, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_20"]
+atlas = ExtResource("3_c0osc")
+region = Rect2(16, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j5xtq"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(64, 16, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_50"]
+atlas = ExtResource("3_c0osc")
+region = Rect2(32, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qjmsv"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(80, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gxb0m"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(96, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b2usj"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(112, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_42mau"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(0, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wy0jv"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(16, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ff1y7"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(32, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tqvdu"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(48, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c0osc"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(80, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nwgl6"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(96, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v83bp"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(112, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jlftu"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(0, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rg1ic"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(16, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ncygy"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(32, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p7s0l"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(48, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dade2"]
-atlas = ExtResource("3_nwgl6")
-region = Rect2(64, 16, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_uwe64"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j5xtq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qjmsv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gxb0m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b2usj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_42mau")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wy0jv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ff1y7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tqvdu")
-}],
-"loop": false,
-"name": &"COLLECT",
-"speed": 6.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c0osc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nwgl6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v83bp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jlftu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rg1ic")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ncygy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p7s0l")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dade2")
-}],
-"loop": true,
-"name": &"IDLE",
-"speed": 6.0
-}]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_coin"]
+size = Vector2(16, 16)
 
 [node name="Coin" type="Area2D"]
-script = ExtResource("1_58uoq")
-coin_collect_sfx = ExtResource("2_nwgl6")
-coin_value = 50
+script = ExtResource("1_script")
+coin_collect_sfx = ExtResource("2_sfx")
+texture_5 = SubResource("AtlasTexture_5")
+texture_20 = SubResource("AtlasTexture_20")
+texture_50 = SubResource("AtlasTexture_50")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 light_mask = 32
-shape = SubResource("RectangleShape2D_6w1vh")
+shape = SubResource("RectangleShape2D_coin")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_uwe64")
-animation = &"COLLECT"
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1

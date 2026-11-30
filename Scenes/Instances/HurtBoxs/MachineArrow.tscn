@@ -1,0 +1,96 @@
+[gd_scene load_steps=10 format=3 uid="uid://dbgkfgqk4d3cw"]
+
+[ext_resource type="Script" uid="uid://bmewalhakcwxt" path="res://Scripts/Instances/HurtBoxs/HurtBox.gd" id="1_vxsrp"]
+[ext_resource type="Texture2D" uid="uid://b42wgu5lfovmp" path="res://Assets/Textures/Instances/HurtBoxs/冰锥.png" id="2_rk88b"]
+[ext_resource type="Texture2D" uid="uid://bm0ui30xuo74d" path="res://Assets/Textures/Instances/HurtBoxs/机关箭.png" id="3_rk88b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rk88b"]
+atlas = ExtResource("3_rk88b")
+region = Rect2(0, 0, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0kg0"]
+atlas = ExtResource("2_rk88b")
+region = Rect2(160, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5j7jn"]
+atlas = ExtResource("3_rk88b")
+region = Rect2(0, 0, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0bit"]
+atlas = ExtResource("3_rk88b")
+region = Rect2(0, 0, 48, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3abc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rk88b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rk88b")
+}],
+"loop": false,
+"name": &"CLOSE",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0kg0")
+}],
+"loop": true,
+"name": &"OFF",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5j7jn")
+}],
+"loop": true,
+"name": &"ON",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0bit")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rk88b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rk88b")
+}],
+"loop": false,
+"name": &"OPEN",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0bit"]
+size = Vector2(36, 8)
+
+[node name="MachineArrow" type="Area2D" node_paths=PackedStringArray("collision_shapes")]
+visibility_layer = 16
+collision_layer = 16
+collision_mask = 129
+script = ExtResource("1_vxsrp")
+sprite_effect = 0
+movement_mode = 1
+move_speed_to_end = 420.0
+move_speed_to_start = 420.0
+end_offset = Vector2(960, 0)
+wait_time_at_start = 0.8
+wait_time_at_end = 0.0
+acceleration_time = 0.0
+deceleration_time = 0.0
+enable_launcher_mode = true
+collision_shapes = [NodePath("CollisionShape2D")]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3abc")
+animation = &"ON"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+light_mask = 16
+shape = SubResource("RectangleShape2D_f0bit")

@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="AbilityCatalog" load_steps=22 format=3 uid="uid://bpatmek3ky48s"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/AbilityCatalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://Scripts/Resources/AbilityData.gd" id="2_data"]
+[ext_resource type="Texture2D" uid="uid://cwh1gwfexepw4" path="res://Assets/Textures/Instances/JumpBoxs/1.png" id="3_texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas_b"]
+atlas = ExtResource("3_texture")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="Resource" id="AbilityData_dash"]
+script = ExtResource("2_data")
+ability_id = "dash"
+display_name = "冲刺"
+icon = SubResource("Atlas_b")
+description = "向指定方向快速冲刺。"
+region = "草原"
+acquisition_hint = "完成冲刺导师的试炼。"
+
+[sub_resource type="AtlasTexture" id="Atlas_c"]
+atlas = ExtResource("3_texture")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="Resource" id="AbilityData_double_jump"]
+script = ExtResource("2_data")
+ability_id = "double_jump"
+display_name = "二段跳"
+icon = SubResource("Atlas_c")
+description = "在空中再次起跳。"
+region = "草原"
+acquisition_hint = "完成空中翻滚试炼。"
+
+[sub_resource type="AtlasTexture" id="Atlas_d"]
+atlas = ExtResource("3_texture")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="Resource" id="AbilityData_glide"]
+script = ExtResource("2_data")
+ability_id = "glide"
+display_name = "滑翔"
+icon = SubResource("Atlas_d")
+description = "在空中减缓下落并控制方向。"
+region = "草原"
+acquisition_hint = "寻找传授滑翔的大师。"
+
+[sub_resource type="AtlasTexture" id="Atlas_e"]
+atlas = ExtResource("3_texture")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="Resource" id="AbilityData_black_dash"]
+script = ExtResource("2_data")
+ability_id = "black_dash"
+display_name = "暗影冲刺"
+icon = SubResource("Atlas_e")
+description = "获得强化后的冲刺。"
+region = "草原"
+acquisition_hint = "完成后续大师试炼。"
+
+[sub_resource type="AtlasTexture" id="Atlas_f"]
+atlas = ExtResource("3_texture")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="Resource" id="AbilityData_wall_grip"]
+script = ExtResource("2_data")
+ability_id = "wall_grip"
+display_name = "攀墙"
+icon = SubResource("Atlas_f")
+description = "贴墙减速下滑并可墙跳。"
+region = "草原"
+acquisition_hint = "寻找传授攀墙的大师。"
+
+[sub_resource type="AtlasTexture" id="Atlas_g"]
+atlas = ExtResource("3_texture")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="Resource" id="AbilityData_super_dash"]
+script = ExtResource("2_data")
+ability_id = "super_dash"
+display_name = "超级冲刺"
+icon = SubResource("Atlas_g")
+description = "蓄力后高速冲刺。"
+region = "草原"
+acquisition_hint = "寻找传授超级冲刺的大师。"
+
+[sub_resource type="AtlasTexture" id="Atlas_h"]
+atlas = ExtResource("3_texture")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="Resource" id="AbilityData_backstep"]
+script = ExtResource("2_data")
+ability_id = "backstep"
+display_name = "后撤步"
+icon = SubResource("Atlas_h")
+description = "快速后撤并获得短暂无敌。"
+region = "草原"
+acquisition_hint = "寻找传授防反技巧的大师。"
+
+[sub_resource type="AtlasTexture" id="Atlas_a"]
+atlas = ExtResource("3_texture")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="Resource" id="AbilityData_vertical_dash"]
+script = ExtResource("2_data")
+ability_id = "vertical_dash"
+display_name = "垂直冲刺"
+icon = SubResource("Atlas_a")
+description = "向上下方向进行冲刺。"
+region = "雪山"
+acquisition_hint = "完成雪山长者的试炼。"
+
+[sub_resource type="Resource" id="AbilityData_map"]
+script = ExtResource("2_data")
+ability_id = "map"
+display_name = "地图"
+icon = SubResource("Atlas_a")
+description = "在野外打开大地图。"
+region = "草原"
+acquisition_hint = "在草原商铺购买地图。"
+
+[sub_resource type="Resource" id="AbilityData_water_breath"]
+script = ExtResource("2_data")
+ability_id = "water_breath"
+display_name = "避水珠"
+icon = SubResource("Atlas_b")
+description = "获得水下呼吸能力。"
+region = "水域"
+acquisition_hint = "在水域深处寻找避水珠。"
+
+[resource]
+script = ExtResource("1_catalog")
+abilities = Array[ExtResource("2_data")]([SubResource("AbilityData_dash"), SubResource("AbilityData_double_jump"), SubResource("AbilityData_glide"), SubResource("AbilityData_black_dash"), SubResource("AbilityData_wall_grip"), SubResource("AbilityData_super_dash"), SubResource("AbilityData_backstep"), SubResource("AbilityData_vertical_dash"), SubResource("AbilityData_map"), SubResource("AbilityData_water_breath")])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ChestAppearance" load_steps=5 format=3 uid="uid://bf6lwanp53u3m"]
+
+[ext_resource type="Texture2D" uid="uid://3jfgwtfrn0rd" path="res://Assets/Textures/Instances/Chests/宝箱.png" id="1_gx42j"]
+[ext_resource type="Script" uid="uid://k6f8t4di8nq1" path="res://Scripts/Resources/ChestAppearance.gd" id="2_yeicm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3q3i6"]
+atlas = ExtResource("1_gx42j")
+region = Rect2(0, 48, 64, 48)
+
+[sub_resource type="AtlasTexture" id="4_opened"]
+atlas = ExtResource("1_gx42j")
+region = Rect2(64, 48, 64, 48)
+
+[resource]
+script = ExtResource("2_yeicm")
+closed_texture = SubResource("AtlasTexture_3q3i6")
+opened_texture = SubResource("4_opened")

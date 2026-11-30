@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c4jtv6e6ausox"
+path="res://.godot/imported/NinjaMaster.dialogue-329363eedfd938273c022ad808ef3824.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/NinjaMaster.dialogue"
+dest_files=["res://.godot/imported/NinjaMaster.dialogue-329363eedfd938273c022ad808ef3824.tres"]
+
+[params]
+
+defaults=true

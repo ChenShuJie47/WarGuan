@@ -126,4 +126,3 @@ shape = SubResource("RectangleShape2D_g62kn")
 
 [node name="InteractionPrompt" type="Sprite2D" parent="."]
 position = Vector2(0, -24)
-region_rect = Rect2(96, 144, 17, 11)

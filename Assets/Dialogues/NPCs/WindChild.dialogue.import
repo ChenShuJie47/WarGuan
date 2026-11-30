@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://d1ulru36mf8gt"
+path="res://.godot/imported/WindChild.dialogue-388792428a8c19d9a825b5b6671e1059.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/WindChild.dialogue"
+dest_files=["res://.godot/imported/WindChild.dialogue-388792428a8c19d9a825b5b6671e1059.tres"]
+
+[params]
+
+defaults=true

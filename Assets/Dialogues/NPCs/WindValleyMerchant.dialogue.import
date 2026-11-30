@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cokpwd017681f"
+path="res://.godot/imported/WindValleyMerchant.dialogue-e931321dcdca5a39bf957197dff84940.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/WindValleyMerchant.dialogue"
+dest_files=["res://.godot/imported/WindValleyMerchant.dialogue-e931321dcdca5a39bf957197dff84940.tres"]
+
+[params]
+
+defaults=true

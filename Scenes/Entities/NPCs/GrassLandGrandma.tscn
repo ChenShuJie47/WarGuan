@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Entities/NPCs/GrassLandGrandma.gd" id="1_script"]
+[ext_resource type="Resource" path="res://Assets/Dialogues/NPCs/GrassLandGrandma.dialogue" id="2_dialogue"]
+[ext_resource type="PackedScene" uid="uid://f7j6a5p8vguo" path="res://Scenes/UI/GameUI/MyBalloon.tscn" id="3_balloon"]
+[ext_resource type="SpriteFrames" path="res://Assets/Textures/Entities/NPCs/SimpleNPCPlaceholderFrames.tres" id="4_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(36, 24)
+
+[node name="GrassLandGrandma" type="Area2D"]
+collision_layer = 64
+script = ExtResource("1_script")
+dialogue_resource = ExtResource("2_dialogue")
+balloon_scene = ExtResource("3_balloon")
+auto_walk_to_interaction_center = true
+auto_walk_facing_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("4_frames")
+animation = &"IDLE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="InteractionPrompt" type="Sprite2D" parent="."]
+position = Vector2(0, -24)

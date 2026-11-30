@@ -841,12 +841,12 @@ func _restore_interact_action() -> void:
 # 任务标记（动态层）
 # ════════════════════════════════════════════════════════════
 
-## 新增 / 更新一个任务标记。world_pos 是世界坐标（不是地图像素）。
+## 新增 / 更新一个动态标记。world_pos 是世界坐标（不是地图像素）。
 ## 同一个 id 重复调用会直接覆盖（方便任务进度更新时挪位置）。
-func add_marker(id: StringName, world_pos: Vector2, icon: Texture2D) -> void:
+func add_marker(id: StringName, world_pos: Vector2, icon: Texture2D, kind: String = "quest") -> void:
 	if id == StringName(""):
 		return
-	_markers[id] = {"world_pos": world_pos, "icon": icon}
+	_markers[id] = {"world_pos": world_pos, "icon": icon, "kind": kind}
 	markers_changed.emit()
 
 

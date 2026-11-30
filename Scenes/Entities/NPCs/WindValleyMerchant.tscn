@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Entities/NPCs/GrassLandMerchant.tscn" id="1_base"]
+[ext_resource type="Script" path="res://Scripts/Entities/NPCs/WindValleyMerchant.gd" id="2_script"]
+[ext_resource type="Resource" path="res://Assets/Dialogues/NPCs/WindValleyMerchant.dialogue" id="3_dialogue"]
+
+[node name="WindValleyMerchant" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+dialogue_resource = ExtResource("3_dialogue")
+shop_items = Array[Dictionary]([{
+"ability_id": "",
+"item_id": "key_super",
+"item_name": "超级钥匙",
+"price": 900,
+"stock": 1
+}, {
+"ability_id": "",
+"item_id": "key_super",
+"item_name": "超级钥匙",
+"price": 1600,
+"stock": 1
+}, {
+"ability_id": "wall_grip",
+"item_id": "cat_claw",
+"item_name": "猫爪",
+"price": 200,
+"stock": 1
+}])

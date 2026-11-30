@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://bjyqtl2esaprg"]
+
+[ext_resource type="Script" uid="uid://lq2am8tvcrnw" path="res://Scripts/Resources/ItemData.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://br6n41h7fxxc" path="res://Assets/Textures/Instances/Chests/发光的珠子.png" id="1_guo4t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2l134"]
+atlas = ExtResource("1_guo4t")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+script = ExtResource("1")
+id = "quest_glowing_bead"
+display_name = "发光的珠子"
+icon = SubResource("AtlasTexture_2l134")
+description = "冲刺大师正在寻找的发光珠子。"
+category = 1
+max_stack = 99
+is_unique = false
+show_on_map = true
+region = "草原"

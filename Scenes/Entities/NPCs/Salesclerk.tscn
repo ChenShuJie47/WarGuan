@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://f7j6a5p8vguo" path="res://Scenes/UI/GameUI/MyBalloon.tscn" id="3_ac534"]
 [ext_resource type="Texture2D" uid="uid://8be33leogd6g" path="res://Assets/Textures/Entities/NPCs/店员.png" id="3_dsyu1"]
 
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_tlho6"]
 atlas = ExtResource("3_dsyu1")
 region = Rect2(0, 64, 32, 32)
@@ -247,7 +246,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g62kn"]
-size = Vector2(32, 32)
+size = Vector2(72, 42)
 
 [node name="Salesclerk" type="Area2D"]
 collision_layer = 64
@@ -257,16 +256,23 @@ mood_happy_sfx = ExtResource("2_lex1u")
 mood_angry_sfx = ExtResource("2_lex1u")
 no_purchase_sfx = ExtResource("3_0v3kd")
 purchase_success_sfx = ExtResource("3_0v3kd")
+inventory = Array[Dictionary]([{
+"ability_id": "water_breath",
+"item_id": "odd_pearl",
+"item_name": "奇怪的珍珠",
+"price": 888,
+"stock": 1
+}])
 dialogue_resource = ExtResource("2_ppi4a")
 balloon_scene = ExtResource("3_ac534")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_fvu2l")
-animation = &"ANGRY_TALK"
+animation = &"HAPPY"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 light_mask = 33
-position = Vector2(21, -3)
+position = Vector2(8, -8)
 shape = SubResource("RectangleShape2D_g62kn")
 
 [node name="InteractionPrompt" type="Sprite2D" parent="."]

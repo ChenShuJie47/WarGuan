@@ -63,5 +63,5 @@ func _initialize() -> void:
 	print("地图画布原点 = ", data.map_world_origin)
 	print("地图画布尺寸（贴图像素）= ", data.get_map_canvas_size())
 	print("世界包围盒 = ", data.get_world_bounds())
-	print("保存结果 = ", save_error)
+	print("结果 = ", save_error)
 	quit()

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ch48wc60dwpks"
+path="res://.godot/imported/Wood.dialogue-5b52b121e069bc378cc6d7506bdcf074.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/Wood.dialogue"
+dest_files=["res://.godot/imported/Wood.dialogue-5b52b121e069bc378cc6d7506bdcf074.tres"]
+
+[params]
+
+defaults=true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://diswp66x6u4no"]
+[gd_scene load_steps=24 format=4 uid="uid://diswp66x6u4no"]
 
 [ext_resource type="Script" uid="uid://driejj5w0waqn" path="res://Scripts/GameScenes/Room.gd" id="1_1no8b"]
 [ext_resource type="AudioStream" uid="uid://bs0ucop4s2m8h" path="res://Assets/Audios/BGM/节奏梦幻.ogg" id="2_52b7f"]
@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dmpqbx6ek803k" path="res://Scenes/Instances/HurtBoxs/VenusFlytrap.tscn" id="15_52b7f"]
 [ext_resource type="AudioStream" uid="uid://bm8l08hel60oa" path="res://Assets/Audios/SFX/Instances/存档点交互.wav" id="15_e7jgs"]
 [ext_resource type="PackedScene" uid="uid://ctgxsaoq0vrlk" path="res://Scenes/Instances/Platforms/Platform.tscn" id="16_kbyio"]
+[ext_resource type="PackedScene" uid="uid://ckxuldd8drbk5" path="res://Scenes/Instances/Items/GlowingBeadPickup.tscn" id="19_52b7f"]
 [ext_resource type="PackedScene" uid="uid://oorimac8h2bw" path="res://Scenes/Instances/Props/Sign.tscn" id="19_a2581"]
 [ext_resource type="PackedScene" uid="uid://bfgxgslkvovs7" path="res://Scenes/Instances/SavePoints/ChairSavePoint.tscn" id="19_spyhw"]
 [ext_resource type="Resource" uid="uid://mcat1ci2wjnk" path="res://Assets/Dialogues/Signs/gl10Sign.dialogue" id="20_7ifny"]
@@ -194,6 +195,11 @@ end_offset = Vector2(208, 0)
 [node name="Platform2" parent="Platforms" instance=ExtResource("16_kbyio")]
 position = Vector2(96, -184)
 end_offset = Vector2(320, 0)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="GlowingBeadPickup2" parent="Items" instance=ExtResource("19_52b7f")]
+position = Vector2(-91, -709)
 
 [node name="Props" type="Node2D" parent="."]
 

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ChestLootTable" load_steps=5 format=3 uid="uid://jibbm4cyjwse"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ChestLootTable.gd" id="1_table"]
+[ext_resource type="Script" path="res://Scripts/Resources/ChestLootEntry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="ChestLootEntry_coin"]
+script = ExtResource("2_entry")
+coin_amount = 5
+guaranteed = true
+
+[sub_resource type="Resource" id="ChestLootEntry_key"]
+script = ExtResource("2_entry")
+item_id = "key_small"
+
+[resource]
+script = ExtResource("1_table")
+id = &"default"
+roll_mode = 1
+roll_count = 1
+entries = Array[ExtResource("2_entry")]([SubResource("ChestLootEntry_coin"), SubResource("ChestLootEntry_key")])

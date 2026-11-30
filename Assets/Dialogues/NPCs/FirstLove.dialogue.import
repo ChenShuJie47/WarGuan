@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ci3rsxwipk8vk"
+path="res://.godot/imported/FirstLove.dialogue-c829516f6ef65676e0d48e88c428746d.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/FirstLove.dialogue"
+dest_files=["res://.godot/imported/FirstLove.dialogue-c829516f6ef65676e0d48e88c428746d.tres"]
+
+[params]
+
+defaults=true

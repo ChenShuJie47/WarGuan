@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://cg5dx5mi4mksr"]
+[gd_scene load_steps=22 format=4 uid="uid://cg5dx5mi4mksr"]
 
 [ext_resource type="Script" uid="uid://driejj5w0waqn" path="res://Scripts/GameScenes/Room.gd" id="1_4hy6b"]
 [ext_resource type="AudioStream" uid="uid://bs0ucop4s2m8h" path="res://Assets/Audios/BGM/节奏梦幻.ogg" id="2_e4iwl"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://bfgxgslkvovs7" path="res://Scenes/Instances/SavePoints/ChairSavePoint.tscn" id="20_wyed4"]
 [ext_resource type="PackedScene" uid="uid://c7552ukdc1li7" path="res://Scenes/GameScenes/Door.tscn" id="27_hiqb1"]
 [ext_resource type="PackedScene" uid="uid://gij1n237uov8" path="res://Scenes/Instances/SavePoints/DynamicCheckpoint.tscn" id="29_ootgi"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/NPCs/Wanderer.tscn" id="30_wanderer"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a4x7p"]
 
@@ -124,6 +125,11 @@ position = Vector2(608, -410)
 
 [node name="BreakablePlatform3" parent="Platforms" instance=ExtResource("17_wyed4")]
 position = Vector2(-584, -440)
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="WandererGrassLand2" parent="NPCs" instance=ExtResource("30_wanderer")]
+position = Vector2(-480, 352)
 
 [node name="Doors" type="Node2D" parent="."]
 

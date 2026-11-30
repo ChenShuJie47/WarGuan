@@ -99,7 +99,7 @@ position = Vector2(-562, -96)
 
 [node name="Coin" parent="Coins" instance=ExtResource("17_g82si")]
 position = Vector2(-1190, -120)
-coin_value = 150
+coin_value = 50
 
 [node name="HealthUpgradeItems" type="Node2D" parent="."]
 

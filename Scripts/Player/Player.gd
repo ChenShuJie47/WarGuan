@@ -565,6 +565,9 @@ var door_autowalk_jump_used: bool = false       # Door 自动走位过程中是�
 var door_autowalk_jump_phase: int = 0           # Door 自动走位跳跃阶段（0=接近，1=垂直起跳，2=抛物线）
 var door_autowalk_jump_velocity: Vector2 = Vector2.ZERO # Door 自动走位跳跃初速度
 var door_autowalk_jump_velocity_ready: bool = false     # Door 自动走位跳跃速度是否已计算
+var npc_autowalk_active: bool = false                   # NPC 交互前自动走位是否激活
+var npc_autowalk_target_x: float = 0.0                 # NPC 碰撞区中心的全局 X
+var npc_autowalk_timeout: float = 0.0                  # NPC 自动走位超时
 
 ## 奔跑检测相关
 var last_move_input_time: float = 0.0           # 记录最后移动输入时间，用于快速双击检测
@@ -1434,6 +1437,10 @@ func start_door_camera_catchup_after_teleport(catchup_duration: float = 0.20, un
 func start_door_autowalk_to_dynamic_checkpoint(room_id: String, door_position: Vector2, facing_right: bool, allow_jump: bool = true, timeout: float = 1.4) -> bool:
 	return PlayerRoomTransitionServiceScript.start_door_autowalk_to_dynamic_checkpoint(self, room_id, door_position, facing_right, allow_jump, timeout)
 
+## NPC 交互前横向走到碰撞区中心，保持玩家正常移动状态。
+func start_npc_autowalk_to_x(target_x: float, facing_right: bool, timeout: float = 1.6) -> bool:
+	return PlayerNPCAutowalkService.begin(self, target_x, facing_right, timeout)
+
 ## 注册一个会影响相机焦点的区域。
 func register_camera_focus_zone(zone: Node) -> void:
 	if camera_controller and camera_controller.has_method("register_focus_capture_zone"):
@@ -1530,6 +1537,9 @@ func _on_backstep_unlocked():
 
 func _on_vertical_dash_unlocked():
 	vertical_dash_unlocked = true
+
+func _on_water_breath_unlocked():
+	set_water_breathing(true)
 
 func enable_counter_slow_compensation(real_duration: float) -> void:
 	if real_duration <= 0.0:
@@ -1691,6 +1701,8 @@ func unlock_ability(ability_name: String) -> void:
 			backstep_unlocked = true
 		"vertical_dash":
 			vertical_dash_unlocked = true
+		"water_breath":
+			set_water_breathing(true)
 
 func _on_wall_grip_unlocked():
 	wall_grip_unlocked = true

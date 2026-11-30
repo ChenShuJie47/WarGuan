@@ -25,9 +25,27 @@ extends CanvasLayer
 ## 提示淡入 / 淡出时长（秒）
 @export var save_hint_fade_duration: float = 0.5
 
+@export_category("区域名称提示")
+## 区域名称停留时长（秒）。
+@export var region_show_duration: float = 2.0
+## 区域名称淡入 / 淡出时长（秒）。
+@export var region_fade_duration: float = 0.3
+## 房间 ID 前缀 → 屏幕显示名称。可在 Inspector 中直接修改显示文本。
+@export var region_display_names: Dictionary = {
+	"GrassLand": "大草原",
+	"SnowMountain": "威士忌雪山",
+	"Cave": "黑漆漆洞穴",
+	"WindValley": "群风之谷",
+	"Town": "神弃之城",
+	"SuperMario": "超级马里奥！",
+	"Atlantis": "亚特兰蒂斯",
+	"Dream": "梦境",
+}
+
 @onready var toast_root: Control = $Toast
 @onready var toast_label: Label = $Toast/ToastText
 @onready var save_hint: Label = $SaveHint
+@onready var region_toast: Label = $RegionToast
 
 ## 待播提示队列（同一次可能解锁多个，排队依次播，不互相盖掉）
 var _queue: Array[StringName] = []
@@ -36,6 +54,9 @@ var _showing: bool = false
 var _reshow_save_label: bool = false
 ## 存档提示的 Tween（重复触发时先 kill）
 var _save_hint_tween: Tween = null
+## 区域名称提示独立补间，不与成就 / 存档提示互相终止。
+var _region_tween: Tween = null
+var _current_region_key: String = ""
 
 
 func _ready() -> void:
@@ -43,7 +64,11 @@ func _ready() -> void:
 	toast_root.modulate.a = 0.0
 	save_hint.visible = false
 	save_hint.modulate.a = 0.0
+	region_toast.visible = false
+	region_toast.modulate.a = 0.0
 	AchievementManager.achievement_unlocked.connect(_on_achievement_unlocked)
+	if RoomManager != null and not RoomManager.player_room_entered.is_connected(_on_player_room_entered):
+		RoomManager.player_room_entered.connect(_on_player_room_entered)
 
 
 ## 存档提示调用本函数：正在展示成就提示时返回 true（并记住结束后补发一次）。
@@ -96,6 +121,46 @@ func _show_save_hint_now() -> void:
 	_save_hint_tween.tween_interval(save_hint_show_duration)
 	_save_hint_tween.tween_property(save_hint, "modulate:a", 0.0, save_hint_fade_duration)
 	_save_hint_tween.tween_callback(func(): save_hint.visible = false)
+
+
+# ════════════════════════════════════════════════════════════
+# 区域名称提示（右上角）
+# ════════════════════════════════════════════════════════════
+
+## 仅在跨区域时显示；同区域内的房间切换不会重复出现。
+func _on_player_room_entered(room_id: String, _previous_room: String) -> void:
+	var region_key: String = _resolve_region_key(room_id)
+	if region_key == "" or region_key == _current_region_key:
+		return
+	_current_region_key = region_key
+	show_region_name(region_key)
+
+
+## 可直接用于事件条件或调试：按区域 key 显示右上角名称。
+func show_region_name(region_key: String) -> void:
+	if region_toast == null or _get_player_ui() == null:
+		return
+	var display_name: String = String(region_display_names.get(region_key, region_key))
+	if display_name.is_empty():
+		return
+	if _region_tween != null:
+		_region_tween.kill()
+	region_toast.text = display_name
+	region_toast.visible = true
+	region_toast.modulate.a = 0.0
+	_region_tween = create_tween()
+	_region_tween.tween_property(region_toast, "modulate:a", 1.0, region_fade_duration)
+	_region_tween.tween_interval(region_show_duration)
+	_region_tween.tween_property(region_toast, "modulate:a", 0.0, region_fade_duration)
+	_region_tween.tween_callback(func(): region_toast.visible = false)
+
+
+## 按房间 ID 前缀解析大区域；例如 GrassLand7 -> GrassLand。
+func _resolve_region_key(room_id: String) -> String:
+	for key: String in region_display_names.keys():
+		if room_id.begins_with(key):
+			return key
+	return ""
 
 
 func _on_achievement_unlocked(id: StringName) -> void:

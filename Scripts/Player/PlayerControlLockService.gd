@@ -5,7 +5,7 @@ class_name PlayerControlLockService
 static func tick_lock_timer(player: Node, fixed_delta: float) -> void:
 	if not player.is_control_locked:
 		return
-	if player.door_autowalk_active:
+	if player.door_autowalk_active or player.npc_autowalk_active:
 		return
 	player.control_lock_timer -= fixed_delta
 	if player.control_lock_timer <= 0.0:
@@ -15,7 +15,9 @@ static func tick_lock_timer(player: Node, fixed_delta: float) -> void:
 static func handle_locked_physics(player: Node, fixed_delta: float) -> bool:
 	if not player.is_control_locked:
 		return false
-	if player.door_autowalk_active:
+	if player.npc_autowalk_active:
+		PlayerNPCAutowalkService.update(player, fixed_delta)
+	elif player.door_autowalk_active:
 		PlayerDoorTraversalService.update_autowalk(player, fixed_delta)
 	else:
 		if player.is_wall_bump_stun and player.has_method("handle_wall_bump_stun"):

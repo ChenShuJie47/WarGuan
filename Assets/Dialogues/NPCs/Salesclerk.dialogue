@@ -47,47 +47,20 @@ else
 # 购物分支 - 显示商品列表
 ~ shop_branch
 店员: 请问需要点什么？
-- 加速药水 (50 钱币)
-    if global.player_coins >= 50
-        => buy_speed_confirm
-    else
-        店员: 哎呀，您没带够钱呢。（需要 50 钱币）
-        => shop_return
-- 重力药水 (150 钱币)
-    if global.player_coins >= 150
-        => buy_gravity_confirm
-    else
-        店员: 哎呀，您没带够钱呢。（需要 150 钱币）
-        => shop_return
+- 奇怪的珍珠（{{npc.get_item_price("odd_pearl")}} 钱币） [if npc.is_item_available("odd_pearl")]
+    => buy_pearl_confirm
 - 离开
     沃玛: 我需要离开
     => leave_branch
 
-# 确认购买加速药水
-~ buy_speed_confirm
-店员: 加速药水，50 钱币。要吗？
+# 确认购买奇怪的珍珠
+~ buy_pearl_confirm
+店员: 奇怪的珍珠，{{npc.get_item_price("odd_pearl")}} 钱币。戴上它，水下的世界就不会伤害你了。要吗？
 - 购买
-    if global.player_coins >= 50
-        do Global.spend_coins(50)
-        do npc.on_purchase_success("potion_speed")
+    if npc.purchase("odd_pearl")
         店员: 谢谢惠顾！
     else
-        店员: 哎呀，您没带够钱呢。（需要 50 钱币）
-    => shop_return
-- 不买
-    店员: 好的，那需要其他的吗？
-    => shop_return
-
-# 确认购买重力药水
-~ buy_gravity_confirm
-店员: 重力药水，150 钱币。要吗？
-- 购买
-    if global.player_coins >= 150
-        do Global.spend_coins(150)
-        do npc.on_purchase_success("potion_gravity")
-        店员: 谢谢惠顾！
-    else
-        店员: 哎呀，您没带够钱呢。（需要 150 钱币）
+        店员: 哎呀，您没带够钱呢。
     => shop_return
 - 不买
     店员: 好的，那需要其他的吗？

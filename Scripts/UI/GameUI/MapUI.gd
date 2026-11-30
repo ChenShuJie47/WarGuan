@@ -105,6 +105,12 @@ const MAP_SHADER_PATH := "res://Assets/Shaders/MapReveal.gdshader"
 ## RADIUS 模式下玩家移动多少世界像素后重新揭示一次
 @export var reveal_step_world: float = 64.0
 
+@export_category("动态标记")
+## 是否显示任务目标等动态标记。
+@export var show_dynamic_marks: bool = true
+## 是否显示待拾取道具标记；默认关闭，避免直接叠在烘焙地图上造成视觉干扰。
+@export var show_pending_item_marks: bool = false
+
 @export_category("房间名称")
 ## 地图放大倍率大于该值才显示房间名称（低于该值整层隐藏）。
 ## ★ 就是打开地图后的实际缩放倍率（MapContainer 缩放；实测 MapSprite 自身缩放恒为 1）。
@@ -491,11 +497,17 @@ func _refresh_quest_markers() -> void:
 	var markers: Dictionary = MapManager.get_markers()
 	for marker_id in markers.keys():
 		var entry: Dictionary = markers[marker_id]
+		var kind: String = str(entry.get("kind", "quest"))
+		if kind == "item" and not show_pending_item_marks:
+			continue
+		if kind != "item" and not show_dynamic_marks:
+			continue
 		var icon: Texture2D = entry.get("icon", null)
 		if icon == null:
 			continue
 		var marker := Sprite2D.new()
-		marker.name = str(marker_id)
+		marker.name = str(marker_id).validate_node_name()
+		marker.set_meta("marker_id", marker_id)
 		marker.texture = icon
 		marker.position = map_to_content(layout.world_to_map(entry.get("world_pos", Vector2.ZERO)))
 		quest_layer.add_child(marker)

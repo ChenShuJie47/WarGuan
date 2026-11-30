@@ -1,0 +1,42 @@
+~ start
+
+if TaskManager.get_npc_dialogue_count("wind_valley_shop_first") == 0
+    do TaskManager.record_npc_dialogue("wind_valley_shop_first")
+    风之谷商人: 风会把稀罕东西吹到我这里。
+    风之谷商人: 看看有没有你需要的？
+else
+    风之谷商人: 又被风吹回来了？
+
+=> shop
+
+~ shop
+风之谷商人: 你现在有 {{Global.player_coins}} 钱币。
+- 超级钥匙（{{npc.get_item_price("key_super")}} 钱币） [if npc.is_item_available("key_super")]
+    => buy_super_key
+- 猫爪（{{npc.get_item_price("cat_claw")}} 钱币） [if npc.is_item_available("cat_claw")]
+    => buy_cat_claw
+- 离开
+    风之谷商人: 风会再把你带回来的。
+    => END
+
+~ buy_super_key
+风之谷商人: 这一把要 {{npc.get_item_price("key_super")}} 钱币。要吗？
+- 购买
+    if npc.purchase("key_super")
+        风之谷商人: 拿稳了。
+    else
+        风之谷商人: 钱不够，或者我这里没货了。
+    => shop
+- 不买
+    => shop
+
+~ buy_cat_claw
+风之谷商人: 猫爪能让你抓住墙面，{{npc.get_item_price("cat_claw")}} 钱币。
+- 购买
+    if npc.purchase("cat_claw")
+        风之谷商人: 像猫一样爬上去吧。
+    else
+        风之谷商人: 钱不够，或者你已经有了。
+    => shop
+- 不买
+    => shop

@@ -14,6 +14,7 @@ func _ready():
 	_play_default_idle()
 
 func _start_interaction():
+	owns_dialogue = true
 	var player = get_tree().get_first_node_in_group("player")
 	var task_manager = get_node_or_null("/root/TaskManager")
 	
@@ -59,6 +60,8 @@ func _grant_vertical_dash_ability(player):
 
 
 func _on_dialogue_ended():
+	if not owns_dialogue:
+		return
 	await get_tree().process_frame
 	super._on_dialogue_ended()
 	_play_default_idle()

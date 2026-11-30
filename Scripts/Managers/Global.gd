@@ -28,7 +28,8 @@ var unlocked_abilities: Dictionary = {
 	"super_dash": false,
 	"backstep": false,
 	"vertical_dash": false,
-	"map": false
+	"map": false,
+	"water_breath": false
 }
 
 # 击败的Boss记录
@@ -36,6 +37,31 @@ var defeated_bosses: Array = []
 
 # 已收集的道具记录
 var collected_items: Array = []
+
+## 遗物堆叠数量：item_id -> count。
+var relic_counts: Dictionary = {}
+
+## 消耗品钥匙总数。上锁宝箱和门从同一计数扣减。
+var key_count: int = 0
+
+## 已解锁的特殊令牌：token_id -> true。令牌不消耗。
+var unlocked_tokens: Dictionary = {}
+
+## 已开启宝箱：chest_id -> true。
+var opened_chests: Dictionary = {}
+## 本次游戏会话中已经展示过开启状态的宝箱。不写入存档，只用于跨房间重建打开纹理。
+var session_opened_chests: Dictionary = {}
+
+## 已激活世界事件：event_id -> true。
+var world_events: Dictionary = {}
+
+## 商店购买次数：\"npc_id::item_id\" -> count。用于限量商品与阶梯价格。
+var shop_purchase_counts: Dictionary = {}
+
+## 数据查询缓存；延迟创建，不持有运行时进度。
+var _collection_registry: CollectionRegistry = null
+## 防止 ability_unlocked 订阅者再次广播同一能力造成递归。
+var _processing_ability_signal: bool = false
 
 # 可破坏石墙摧毁记录（当前存档）- 从存档数据中读取/保存
 var destructible_walls_destroyed: Array = []
@@ -104,6 +130,73 @@ func _ready():
 	_apply_saved_locale()
 	if get_tree() != null:
 		get_tree().node_added.connect(_on_tree_node_added)
+	_connect_progress_signals()
+
+## 订阅统一进度信号。Global 负责按 ItemData.category 分线写入。
+func _connect_progress_signals() -> void:
+	if EventBus == null or EventBus.instance == null:
+		return
+	if not EventBus.instance.item_acquired.is_connected(_on_item_acquired):
+		EventBus.instance.item_acquired.connect(_on_item_acquired)
+	if not EventBus.instance.ability_unlocked.is_connected(_on_ability_unlocked):
+		EventBus.instance.ability_unlocked.connect(_on_ability_unlocked)
+	if not EventBus.instance.world_event_activated.is_connected(_on_world_event_activated):
+		EventBus.instance.world_event_activated.connect(_on_world_event_activated)
+	if not EventBus.instance.chest_opened.is_connected(_on_chest_opened):
+		EventBus.instance.chest_opened.connect(_on_chest_opened)
+
+## 获取道具/能力注册表。仅缓存定义查询，不缓存获得状态。
+func get_collection_registry() -> CollectionRegistry:
+	if _collection_registry == null:
+		_collection_registry = CollectionRegistry.new()
+	return _collection_registry
+
+## item_acquired 统一落库：context 只记录来源，分类只看 ItemData.category。
+func _on_item_acquired(item_id: String, amount: int, _context: Dictionary) -> void:
+	if item_id == "" or amount <= 0:
+		return
+	var item: ItemData = get_collection_registry().get_item(item_id)
+	if item == null:
+		push_warning("Global: item_acquired 收到未知道具 %s" % item_id)
+		return
+	match item.category:
+		ItemData.Category.SYSTEM:
+			mark_item_collected(item_id)
+		ItemData.Category.QUEST:
+			# TaskManager 直接订阅 item_acquired，并在确认 category=QUEST 后更新任务。
+			pass
+		ItemData.Category.RELIC:
+			var current_count: int = int(relic_counts.get(item_id, 0))
+			relic_counts[item_id] = mini(current_count + amount, maxi(item.max_stack, 1))
+		ItemData.Category.KEY:
+			key_count += amount
+	_request_progress_save()
+
+## ability_unlocked 统一落库。能力本身永久解锁，同名 ItemData 由 item_acquired 单独记账。
+func _on_ability_unlocked(ability_id: String, _context: Dictionary) -> void:
+	_processing_ability_signal = true
+	unlock_ability(ability_id)
+	_processing_ability_signal = false
+
+## 世界事件同时写全局标志并通知任务系统。
+func _on_world_event_activated(event_id: StringName, _context: Dictionary) -> void:
+	if event_id == &"":
+		return
+	world_events[String(event_id)] = true
+	_request_progress_save()
+
+## 宝箱开启记录写入存档；掉落内容由宝箱自己按表结算。
+func _on_chest_opened(chest_id: String, _loot_table_id: String, _context: Dictionary) -> void:
+	if chest_id == "":
+		return
+	opened_chests[chest_id] = true
+	session_opened_chests[chest_id] = true
+	_request_progress_save()
+
+## 进度类存档统一走 SaveManager 合并窗口，避免交互当帧写盘。
+func _request_progress_save() -> void:
+	if current_save_slot >= 0 and SaveManager != null:
+		SaveManager.request_auto_save(false)
 
 # ======================= 画面适配（多分辨率） =======================
 ## 画面填充方式。
@@ -298,10 +391,18 @@ func initialize_new_game():
 		"super_dash": false,
 		"backstep": false,
 		"vertical_dash": false,
-		"map": false
+		"map": false,
+		"water_breath": false
 	}
 	defeated_bosses = []
 	collected_items = []
+	relic_counts = {}
+	key_count = 0
+	unlocked_tokens = {}
+	opened_chests = {}
+	session_opened_chests = {}
+	world_events = {}
+	shop_purchase_counts = {}
 	destructible_walls_destroyed = []  
 	
 	maniac_challenge_completed = false
@@ -344,9 +445,7 @@ func initialize_new_game():
 	
 	var task_manager = get_node_or_null("/root/TaskManager")
 	if task_manager:
-		task_manager.npc_interactions.clear()
-		task_manager.tasks_completed.clear()
-		task_manager.special_dialogues_shown.clear()
+		task_manager.reset_for_new_game()
 
 func request_boot_cinematic(sequence_id: StringName, payload: Dictionary = {}) -> void:
 	pending_boot_cinematic_id = sequence_id
@@ -413,6 +512,12 @@ func get_save_data() -> Dictionary:
 		"unlocked_abilities": unlocked_abilities.duplicate(true),
 		"defeated_bosses": defeated_bosses.duplicate(),
 		"collected_items": collected_items.duplicate(),
+		"relic_counts": relic_counts.duplicate(true),
+		"key_count": key_count,
+		"unlocked_tokens": unlocked_tokens.duplicate(true),
+		"opened_chests": opened_chests.duplicate(true),
+		"world_events": world_events.duplicate(true),
+		"shop_purchase_counts": shop_purchase_counts.duplicate(true),
 		"last_save_point": {
 			"position": position_data,
 			"scene_path": last_save_point["scene_path"],
@@ -422,6 +527,8 @@ func get_save_data() -> Dictionary:
 		"npc_interactions": task_manager.npc_interactions.duplicate(true) if task_manager else {},
 		"tasks_completed": task_manager.tasks_completed.duplicate(true) if task_manager else {},
 		"special_dialogues_shown": task_manager.special_dialogues_shown.duplicate(true) if task_manager else {},
+		"quest_progress": task_manager.quest_progress.duplicate(true) if task_manager else {},
+		"quest_item_counts": task_manager.quest_item_counts.duplicate(true) if task_manager else {},
 		
 		# 修复：添加疯子挑战状态
 		"maniac_challenge_completed": maniac_challenge_completed,
@@ -466,6 +573,13 @@ func load_save_data(data: Dictionary):
 	# 关键：先重置关键落地字段，避免“缺字段时继承旧运行态”
 	last_save_room = "GrassLand1"
 	last_save_point = {"position": Vector2(0, 0), "scene_path": "", "save_point_id": ""}
+	relic_counts = {}
+	key_count = 0
+	unlocked_tokens = {}
+	opened_chests = {}
+	session_opened_chests = {}
+	world_events = {}
+	shop_purchase_counts = {}
 	
 	if data.has("player_max_health"):
 		player_max_health = data["player_max_health"]
@@ -479,17 +593,34 @@ func load_save_data(data: Dictionary):
 		player_coins = data["player_coins"]
 		coins_changed.emit(player_coins)
 	
-	if data.has("unlocked_abilities"):
-		unlocked_abilities = data["unlocked_abilities"]
+	if data.has("unlocked_abilities") and typeof(data["unlocked_abilities"]) == TYPE_DICTIONARY:
+		unlocked_abilities = (data["unlocked_abilities"] as Dictionary).duplicate(true)
 		if not unlocked_abilities.has("backstep"):
 			unlocked_abilities["backstep"] = false
+		if not unlocked_abilities.has("water_breath"):
+			unlocked_abilities["water_breath"] = false
 		_notify_ability_unlocks()
 	
 	if data.has("defeated_bosses"):
 		defeated_bosses = data["defeated_bosses"]
 	
-	if data.has("collected_items"):
-		collected_items = data["collected_items"]
+	if data.has("collected_items") and typeof(data["collected_items"]) == TYPE_ARRAY:
+		collected_items = (data["collected_items"] as Array).duplicate()
+	else:
+		collected_items = []
+
+	if data.has("relic_counts") and typeof(data["relic_counts"]) == TYPE_DICTIONARY:
+		relic_counts = (data["relic_counts"] as Dictionary).duplicate(true)
+	if data.has("key_count") and typeof(data["key_count"]) in [TYPE_INT, TYPE_FLOAT]:
+		key_count = maxi(int(data["key_count"]), 0)
+	if data.has("unlocked_tokens") and typeof(data["unlocked_tokens"]) == TYPE_DICTIONARY:
+		unlocked_tokens = (data["unlocked_tokens"] as Dictionary).duplicate(true)
+	if data.has("opened_chests") and typeof(data["opened_chests"]) == TYPE_DICTIONARY:
+		opened_chests = (data["opened_chests"] as Dictionary).duplicate(true)
+	if data.has("world_events") and typeof(data["world_events"]) == TYPE_DICTIONARY:
+		world_events = (data["world_events"] as Dictionary).duplicate(true)
+	if data.has("shop_purchase_counts") and typeof(data["shop_purchase_counts"]) == TYPE_DICTIONARY:
+		shop_purchase_counts = (data["shop_purchase_counts"] as Dictionary).duplicate(true)
 	
 	if data.has("last_save_point"):
 		var save_point_data = data["last_save_point"]
@@ -527,6 +658,15 @@ func load_save_data(data: Dictionary):
 		
 		if data.has("special_dialogues_shown"):
 			task_manager.special_dialogues_shown = data["special_dialogues_shown"]
+		if data.has("quest_progress") and typeof(data["quest_progress"]) == TYPE_DICTIONARY:
+			task_manager.quest_progress = (data["quest_progress"] as Dictionary).duplicate(true)
+		else:
+			task_manager.quest_progress = {}
+		if data.has("quest_item_counts") and typeof(data["quest_item_counts"]) == TYPE_DICTIONARY:
+			task_manager.quest_item_counts = (data["quest_item_counts"] as Dictionary).duplicate(true)
+		else:
+			task_manager.quest_item_counts = {}
+		task_manager.call_deferred("reset_for_scene_load")
 	
 	# 修复：加载疯子挑战状态
 	if data.has("maniac_challenge_completed"):
@@ -669,15 +809,93 @@ func _notify_ability_unlocks():
 			EventBus.instance.emit_signal("vertical_dash_unlocked")
 		if unlocked_abilities.get("map", false):
 			EventBus.instance.emit_signal("map_unlocked")
+		if unlocked_abilities.get("water_breath", false):
+			EventBus.instance.emit_signal("water_breath_unlocked")
 
 # 解锁能力
 func unlock_ability(ability_name: String):
-	if unlocked_abilities.has(ability_name) and !unlocked_abilities[ability_name]:
+	if unlocked_abilities.has(ability_name) and not bool(unlocked_abilities[ability_name]):
 		unlocked_abilities[ability_name] = true
 		# 通知EventBus
 		_notify_ability_unlocks()
-		if current_save_slot >= 0:
-			SaveManager.save_game(current_save_slot, get_save_data())
+		if not _processing_ability_signal and EventBus != null and EventBus.instance != null:
+			EventBus.instance.ability_unlocked.emit(ability_name, {"source": "ability"})
+		_request_progress_save()
+
+## 查询能力是否已解锁。
+func is_ability_unlocked(ability_name: String) -> bool:
+	return bool(unlocked_abilities.get(ability_name, false))
+
+## 对话/事件授予道具入口。业务只发信号，分类写入仍由 _on_item_acquired 完成。
+func grant_item(item_id: String, amount: int = 1, source: String = "dialogue") -> bool:
+	var item: ItemData = ItemGrantService.grant_item_by_id(
+		item_id,
+		amount,
+		{"source": source, "position": null}
+	)
+	return item != null
+
+## 对话/事件授予能力道具入口。
+func grant_ability(ability_id: String, source: String = "dialogue") -> bool:
+	var registry := get_collection_registry()
+	var ability: AbilityData = registry.get_ability(ability_id)
+	if ability == null:
+		return false
+	var item: ItemData = registry.get_item(ability_id)
+	return ItemGrantService.grant_ability(ability, item, {"source": source, "position": null})
+
+## 增加消耗品钥匙。
+func add_keys(amount: int) -> void:
+	if amount <= 0:
+		return
+	key_count += amount
+	_request_progress_save()
+
+## 尝试消耗钥匙。成功返回 true，失败不修改状态。
+func consume_key(amount: int = 1) -> bool:
+	var cost: int = maxi(amount, 0)
+	if cost == 0:
+		return true
+	if key_count < cost:
+		return false
+	key_count -= cost
+	_request_progress_save()
+	return true
+
+## 解锁不消耗的特殊令牌。
+func unlock_token(token_id: StringName) -> void:
+	if token_id == &"":
+		return
+	unlocked_tokens[String(token_id)] = true
+	_request_progress_save()
+
+## 是否拥有特殊令牌。
+func has_token(token_id: StringName) -> bool:
+	return token_id != &"" and bool(unlocked_tokens.get(String(token_id), false))
+
+## 世界事件便捷入口；实际落库由 EventBus 的 Global 订阅者统一完成。
+func activate_world_event(event_id: StringName, context: Dictionary = {}) -> void:
+	if EventBus != null and EventBus.instance != null:
+		EventBus.instance.notify_world_event_activated(event_id, context)
+
+## 宝箱是否已开启。
+func is_chest_opened(chest_id: String) -> bool:
+	return bool(opened_chests.get(chest_id, false))
+
+## 本次游戏会话中开启过的宝箱；跨房间重载时保留打开纹理。
+func was_chest_opened_this_session(chest_id: String) -> bool:
+	return bool(session_opened_chests.get(chest_id, false))
+
+## 读取某商人的某商品已购买次数。
+func get_shop_purchase_count(merchant_id: String, item_id: String) -> int:
+	return int(shop_purchase_counts.get("%s::%s" % [merchant_id, item_id], 0))
+
+## 记录一次商店购买。由 MerchantInventoryService 调用。
+func record_shop_purchase(merchant_id: String, item_id: String) -> void:
+	if merchant_id == "" or item_id == "":
+		return
+	var key: String = "%s::%s" % [merchant_id, item_id]
+	shop_purchase_counts[key] = int(shop_purchase_counts.get(key, 0)) + 1
 
 # 击败Boss
 func defeat_boss(boss_name: String):
@@ -813,10 +1031,9 @@ func _today_text() -> String:
 
 # 记录已收集的道具
 func mark_item_collected(item_id: String):
-	if not item_id in collected_items:
+	if item_id != "" and not item_id in collected_items:
 		collected_items.append(item_id)
-		if current_save_slot >= 0:
-			SaveManager.save_game(current_save_slot, get_save_data())
+		_request_progress_save()
 
 # 检查道具是否已收集
 func is_item_collected(item_id: String) -> bool:

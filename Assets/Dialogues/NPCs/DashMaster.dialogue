@@ -1,13 +1,38 @@
 ~ first_meeting
-"冲刺大师": 你好小家伙
-"冲刺大师": 你好像没有掌握冲刺？
+冲刺大师: 来，感受风从脚底穿过的感觉。
+冲刺大师: 现在，你也可以冲刺了！
+冲刺大师: 对了，我还有件事想拜托你。
+冲刺大师: 草原深处散落着 5 个「发光的珠子」，你愿意帮我找回来吗？
+- 愿意
+    do TaskManager.activate_quest("dash_master_beads")
+    冲刺大师: 太好了。接取任务后它们才会显现，地图上也会出现标记。
+    => END
+- 暂时不愿意
+    冲刺大师: 不着急。等你想好了再来找我。
+    => END
+
+~ offer_again
+冲刺大师: 你愿意帮我寻找 5 个「发光的珠子」吗？
+- 愿意
+    do TaskManager.activate_quest("dash_master_beads")
+    冲刺大师: 接取任务后它们才会显现。地图会为你标出位置。
+    => END
+- 暂时不愿意
+    冲刺大师: 好，想清楚了再来。
+    => END
+
+~ quest_progress
+冲刺大师: 已经找到 {{TaskManager.get_quest_item_count("quest_glowing_bead")}} / 5 个发光的珠子了。
+冲刺大师: 还差一些。接取任务后，它们才会出现在草原里。
 => END
 
-~ second_meeting
-do EventBus.emit_signal("dash_unlocked")
-"冲刺大师": 现在，你也可以冲刺！
+~ quest_ready
+冲刺大师: 五颗珠子都在这里了……你真的找到了。
+冲刺大师: 这本「信徒笔记」交给你，它记录着这些珠子的来历。
+do TaskManager.turn_in_quest("dash_master_beads")
+do Global.grant_item("relic_believer_note", 1, "quest")
 => END
 
-~ no_more_teachings
-"冲刺大师": 和我一起冲刺！
+~ quest_completed
+冲刺大师: 信徒笔记留好。也许有一天，你会读懂里面的故事。
 => END

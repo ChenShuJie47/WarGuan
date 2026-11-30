@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://b5blnjlkltgyy"]
+
+[ext_resource type="Script" uid="uid://lq2am8tvcrnw" path="res://Scripts/Resources/ItemData.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://co6bgebh8uoy0" path="res://Assets/Textures/Instances/Chests/遗物.png" id="1_vomap"]
+
+[sub_resource type="AtlasTexture" id="3"]
+atlas = ExtResource("1_vomap")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("1")
+id = "relic_believer_note"
+display_name = "信徒笔记"
+icon = SubResource("3")
+description = "信徒留下的笔记，记录了发光珠子的故事。"
+category = 2
+max_stack = 999
+is_unique = false
+sell_price = 800
+region = "草原"

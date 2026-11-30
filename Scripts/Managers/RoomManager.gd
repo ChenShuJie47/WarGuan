@@ -1,6 +1,8 @@
 extends Node
 
 signal room_loaded(room_id: String, previous_room: String)
+## 玩家实际进入房间时发出；与后台预加载 room_loaded 区分，适合区域切换提示。
+signal player_room_entered(room_id: String, previous_room: String)
 
 const CAMERA_LIMIT_DISABLED: int = 10000000
 ## ScenePaths 是 Autoload，直接按名字取；这里不再 preload 脚本路径
@@ -171,7 +173,9 @@ func player_entered_room(room_id: String):
 		_debug_room_camera_trace("player_entered_room_same", {"room_id": room_id})
 		return
 	_debug_room_camera_trace("player_entered_room_switch", {"room_id": room_id})
+	var previous_room: String = current_room
 	load_room(room_id)
+	player_room_entered.emit(room_id, previous_room)
 	if player_ref and player_ref.has_method("sync_camera_to_player_center"):
 		player_ref.sync_camera_to_player_center(true)
 		_debug_room_camera_trace("player_entered_room_sync_center", {"room_id": room_id})

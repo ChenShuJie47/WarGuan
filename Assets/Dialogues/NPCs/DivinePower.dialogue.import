@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://co7pcccbrl3ih"
+path="res://.godot/imported/DivinePower.dialogue-e732cf6f5b74968d2c6236f798b53953.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/DivinePower.dialogue"
+dest_files=["res://.godot/imported/DivinePower.dialogue-e732cf6f5b74968d2c6236f798b53953.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://sqa0og83b24p"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ItemData.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cwh1gwfexepw4" path="res://Assets/Textures/Instances/JumpBoxs/1.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="3"]
+atlas = ExtResource("2")
+region = Rect2(32, 0, 16, 16)
+
+[resource]
+script = ExtResource("1")
+id = "key_super"
+display_name = "超级钥匙"
+icon = SubResource("3")
+description = "能够打开重要宝箱的钥匙。"
+category = 3
+max_stack = 2
+is_unique = false
+region = "商店"

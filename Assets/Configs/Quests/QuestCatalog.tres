@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="QuestCatalog" load_steps=12 format=3 uid="uid://df2rgcejcdr6x"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/QuestCatalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://Scripts/Resources/QuestDefinition.gd" id="2_quest"]
+[ext_resource type="Script" path="res://Scripts/Resources/QuestObjective.gd" id="3_objective"]
+
+[sub_resource type="Resource" id="QuestObjective_glowing_beads"]
+script = ExtResource("3_objective")
+objective_id = &"collect_glowing_beads"
+description = "收集 5 个发光的珠子"
+required_item_ids = Array[String](["quest_glowing_bead"])
+required_counts = Array[int]([5])
+
+[sub_resource type="Resource" id="Quest_dash_master_beads"]
+script = ExtResource("2_quest")
+quest_id = &"dash_master_beads"
+title = "发光的珠子"
+description = "冲刺大师想要五颗发光的珠子。"
+objectives = Array[ExtResource("3_objective")]([SubResource("QuestObjective_glowing_beads")])
+show_targets_on_map_on_activate = true
+
+[sub_resource type="Resource" id="QuestObjective_wind_heart"]
+script = ExtResource("3_objective")
+objective_id = &"deliver_wind_heart"
+description = "找到并交付 1 个风之心"
+required_item_ids = Array[String](["quest_wind_heart"])
+required_counts = Array[int]([1])
+
+[sub_resource type="Resource" id="Quest_wind_child_heart"]
+script = ExtResource("2_quest")
+quest_id = &"wind_child_heart"
+title = "风之心"
+description = "风之子托付给你的寻物任务。"
+objectives = Array[ExtResource("3_objective")]([SubResource("QuestObjective_wind_heart")])
+completion_mode = 1
+spawn_mode = 0
+
+[sub_resource type="Resource" id="QuestObjective_red_flowers"]
+script = ExtResource("3_objective")
+objective_id = &"collect_red_flowers"
+description = "收集 3 朵朱红花"
+required_item_ids = Array[String](["quest_red_flower"])
+required_counts = Array[int]([3])
+
+[sub_resource type="Resource" id="Quest_little_red_flowers"]
+script = ExtResource("2_quest")
+quest_id = &"little_red_flowers"
+title = "朱红花"
+description = "小红帽想要三朵朱红花。"
+objectives = Array[ExtResource("3_objective")]([SubResource("QuestObjective_red_flowers")])
+completion_mode = 1
+spawn_mode = 0
+
+[sub_resource type="Resource" id="QuestObjective_red_gift"]
+script = ExtResource("3_objective")
+objective_id = &"deliver_red_gift"
+description = "把装有红色毛衣的礼物盒交给深红"
+required_item_ids = Array[String](["quest_red_gift_box"])
+required_counts = Array[int]([1])
+
+[sub_resource type="Resource" id="Quest_little_red_gift"]
+script = ExtResource("2_quest")
+quest_id = &"little_red_gift"
+title = "寄给深红的礼物"
+description = "替小红帽把红色毛衣交给深红。"
+objectives = Array[ExtResource("3_objective")]([SubResource("QuestObjective_red_gift")])
+completion_mode = 1
+spawn_mode = 0
+
+[resource]
+script = ExtResource("1_catalog")
+quests = Array[ExtResource("2_quest")]([SubResource("Quest_dash_master_beads"), SubResource("Quest_wind_child_heart"), SubResource("Quest_little_red_flowers"), SubResource("Quest_little_red_gift")])

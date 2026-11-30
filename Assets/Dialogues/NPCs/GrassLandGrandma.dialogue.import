@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://k3jv4f0atesu"
+path="res://.godot/imported/GrassLandGrandma.dialogue-dec35d1d398e89fa80c6da5bc1aecc66.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/GrassLandGrandma.dialogue"
+dest_files=["res://.godot/imported/GrassLandGrandma.dialogue-dec35d1d398e89fa80c6da5bc1aecc66.tres"]
+
+[params]
+
+defaults=true

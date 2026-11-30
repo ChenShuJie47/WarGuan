@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://rqfyio7c8tfc"
+path="res://.godot/imported/LittleRed.dialogue-536fb12313c7e0a13e292ba01127a6b8.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/LittleRed.dialogue"
+dest_files=["res://.godot/imported/LittleRed.dialogue-536fb12313c7e0a13e292ba01127a6b8.tres"]
+
+[params]
+
+defaults=true

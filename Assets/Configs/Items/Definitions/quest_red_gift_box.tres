@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ItemData.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Instances/JumpBoxs/1.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="3"]
+atlas = ExtResource("2")
+region = Rect2(64, 0, 16, 16)
+
+[resource]
+script = ExtResource("1")
+id = "quest_red_gift_box"
+display_name = "装有红色毛衣的礼物盒"
+description = "要交给深红的礼物盒。"
+icon = SubResource("3")
+category = 1
+max_stack = 9
+is_unique = false
+show_on_map = false
+region = "草原"

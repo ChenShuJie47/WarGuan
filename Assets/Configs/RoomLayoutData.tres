@@ -14,10 +14,10 @@ room_positions = {
 "GrassLand12": Vector2(8960, -560),
 "GrassLand13": Vector2(11200, -528),
 "GrassLand14": Vector2(12480, -1296),
-"GrassLand15": Vector2(12576, 304),
-"GrassLand16": Vector2(12288, 2224),
+"GrassLand15": Vector2(12576, 728),
+"GrassLand16": Vector2(12288, 2648),
 "GrassLand17": Vector2(8480, -2320),
-"GrassLand18": Vector2(11008, -3120),
+"GrassLand18": Vector2(15072, 408),
 "GrassLand2": Vector2(2560, 256),
 "GrassLand3": Vector2(4480, 464),
 "GrassLand4": Vector2(4480, 2688),
@@ -51,10 +51,11 @@ room_positions = {
 "Town1": Vector2(28128, -1136),
 "Town2": Vector2(30384, -944),
 "Town3": Vector2(29928, -2224),
-"Town4": Vector2(31024, -3056),
+"Town4": Vector2(30896, -3200),
 "Town5": Vector2(30768, 1520),
 "Town6": Vector2(30448, 656),
 "Town7": Vector2(29328, 880),
+"Town8": Vector2(31232, -2272),
 "WindValley1": Vector2(-9968, 1872),
 "WindValley10": Vector2(-11584, 784),
 "WindValley11": Vector2(-8448, -480),
@@ -120,6 +121,7 @@ room_bounds_rects = {
 "Town5": Rect2(-640, -320, 1280, 640),
 "Town6": Rect2(-320, -320, 640, 640),
 "Town7": Rect2(-480, -960, 960, 1920),
+"Town8": Rect2(-320, -480, 640, 960),
 "WindValley1": Rect2(-480, -1280, 960, 2560),
 "WindValley10": Rect2(-640, -320, 1280, 640),
 "WindValley11": Rect2(-320, -640, 640, 1280),
@@ -257,10 +259,6 @@ room_doors = {
 "door_id": "gl12gl17",
 "position": Vector2(-1120, -544),
 "target": "GrassLand17"
-}, {
-"door_id": "gl12gl18",
-"position": Vector2(-416, -192),
-"target": "GrassLand18"
 }],
 "GrassLand13": [{
 "door_id": "gl12gl13x1",
@@ -296,6 +294,10 @@ room_doors = {
 "door_id": "gl15gl16",
 "position": Vector2(-288, 1000),
 "target": "GrassLand16"
+}, {
+"door_id": "gl15gl18",
+"position": Vector2(680, 352),
+"target": "GrassLand18"
 }],
 "GrassLand16": [{
 "door_id": "gl15gl16",
@@ -308,9 +310,9 @@ room_doors = {
 "target": "GrassLand12"
 }],
 "GrassLand18": [{
-"door_id": "gl12gl18",
+"door_id": "gl15gl18",
 "position": Vector2(-1640, 1120),
-"target": "GrassLand12"
+"target": "GrassLand15"
 }],
 "GrassLand2": [{
 "door_id": "gl1gl2x1",
@@ -623,6 +625,10 @@ room_doors = {
 "door_id": "t2t5",
 "position": Vector2(608, 680),
 "target": "Town5"
+}, {
+"door_id": "t2t8",
+"position": Vector2(488, -96),
+"target": "Town8"
 }],
 "Town3": [{
 "door_id": "t2t3",
@@ -660,6 +666,11 @@ room_doors = {
 "door_id": "t5t7",
 "position": Vector2(520, 480),
 "target": "Town7"
+}],
+"Town8": [{
+"door_id": "t2t8",
+"position": Vector2(-360, 352),
+"target": "Town2"
 }],
 "WindValley1": [{
 "door_id": "c3wv1",
@@ -807,24 +818,13 @@ room_doors = {
 "target": "WindValley13"
 }]
 }
-map_world_origin = Vector2(-18496, -15104)
-map_texture_size = Vector2i(3175, 1356)
+map_world_origin = Vector2(-18816, -15424)
+map_texture_size = Vector2i(3215, 1396)
 center_texture_on_world_origin = false
-map_connector_dash_threshold_px = 16
 room_display_names = {
 "GrassLand1": "西部草原",
+"GrassLand11": "草原城镇外围",
 "GrassLand12": "草原大城镇"
-}
-map_padding_world = 640.0
-map_terrain_colors = {
-"Atlantis": Color(0.3372549, 0.5019608, 0.5882353, 1),
-"Cave": Color(0.6862745, 0.6666667, 0.7058824, 1),
-"Dream": Color(0.54901963, 0.42745098, 0.6156863, 1),
-"GrassLand": Color(0.4509804, 0.5294118, 0.43529412, 1),
-"SnowMountain": Color(0.42745098, 0.5294118, 0.5764706, 1),
-"SuperMario": Color(0.5294118, 0.4745098, 0.3372549, 1),
-"Town": Color(0.57254905, 0.47843137, 0.37254903, 1),
-"WindValley": Color(0.54901963, 0.5686275, 0.54901963, 1)
 }
 map_landmark_colors = {
 "ChairSavePoint": Color(0.30980393, 0.8, 0.47843137, 1),

@@ -1,0 +1,25 @@
+~ offer
+风之子: 我的风之心被吹散在风之谷里了。
+风之子: 如果你愿意帮我找回来，我先送你一把钥匙。
+- 接受
+    do npc.accept_quest()
+    风之子: 谢谢你！风之心就在风之谷的某个地方。
+    => END
+- 暂时不接
+    风之子: 风会等你改变主意的。
+    => END
+
+~ progress
+风之子: 风之心还留在风里。你找到它了吗？
+风之子: 风之心：{{TaskManager.get_quest_item_count("quest_wind_heart")}} / 1
+=> END
+
+~ turn_in
+风之子: 这就是风之心！谢谢你把它带回来。
+if npc.turn_in_and_reward()
+    风之子: 这枚神迹勋章送给你。
+=> END
+
+~ completed
+风之子: 风又变得温柔了。谢谢你。
+=> END

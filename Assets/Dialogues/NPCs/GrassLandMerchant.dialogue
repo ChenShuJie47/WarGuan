@@ -52,35 +52,21 @@ else
 #   set 写的是运行时 state，插值找不到它会直接崩（Assertion failed: "xxx" not found）。
 #   要显示属性，直接把 autoload 名字写进插值里即可。
 草原商铺店长: 你身上有 {{Global.player_coins}} 钱币。
-- 加速药水（{{npc.get_item_price("potion_speed")}} 钱币）
-    => buy_potion_speed
-- 重力药水（{{npc.get_item_price("potion_gravity")}} 钱币）
-    => buy_potion_gravity
+- 超级钥匙（{{npc.get_item_price("key_super")}} 钱币） [if npc.is_item_available("key_super")]
+    => buy_super_key
 # ★ 条件选项的写法： [if 表达式] 必须写在**选项文本同一行的末尾**。
 #   写在下一行不行 —— 插件只识别同一行里的 [if ...]（它会把这段从显示文本里剔除，
 #   并把它当作该选项的出现条件），写在下一行会被当成普通台词打印出来。
-- 地图（{{npc.map_price}} 钱币） [if npc.map_available()]
+- 地图（{{npc.get_item_price("map")}} 钱币） [if npc.map_available()]
     => buy_map
 - 回去
     => shop
 
-# ── 买加速药水 ─────────────────────────────────────────────
-~ buy_potion_speed
-草原商铺店长: 加速药水，跑得飞快。要吗？
+# ── 买超级钥匙 ─────────────────────────────────────────────
+~ buy_super_key
+草原商铺店长: 这是能打开重要宝箱的超级钥匙，{{npc.get_item_price("key_super")}} 钱币。要吗？
 - 购买
-    if npc.purchase("potion_speed")
-        草原商铺店长: 谢谢惠顾！
-    else
-        草原商铺店长: 哎呀，您没带够钱呢。
-    => shop_list
-- 不买
-    => shop_list
-
-# ── 买重力药水 ─────────────────────────────────────────────
-~ buy_potion_gravity
-草原商铺店长: 重力药水，踩上去轻飘飘。要吗？
-- 购买
-    if npc.purchase("potion_gravity")
+    if npc.purchase("key_super")
         草原商铺店长: 谢谢惠顾！
     else
         草原商铺店长: 哎呀，您没带够钱呢。
@@ -92,7 +78,7 @@ else
 # 地图能力原来在 MasterNPC 那里解锁，现在改由本店售卖：
 # purchase("map") 内部会扣钱并 Global.unlock_ability("map")。
 ~ buy_map
-草原商铺店长: 这是整个大草原的地图，看完就不怕迷路了，价值{{npc.map_price}} 钱币，要吗？
+草原商铺店长: 这是整个大草原的地图，看完就不怕迷路了，价值{{npc.get_item_price("map")}} 钱币，要吗？
 - 买
     if npc.purchase("map")
         草原商铺店长: 拿好，别弄丢了。

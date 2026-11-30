@@ -162,6 +162,7 @@ offset_top = 72.0
 offset_right = 776.0
 offset_bottom = 83.0
 scale = Vector2(2, 2)
+grow_horizontal = 0
 size_flags_vertical = 8
 theme = ExtResource("2_ecih3")
 theme_override_constants/separation = 4
@@ -171,13 +172,16 @@ hide_failed_responses = true
 
 [node name="ResponseExample" type="Button" parent="Balloon/ResponsesMenu"]
 modulate = Color(0.78431374, 0.78431374, 0.78431374, 1)
-custom_minimum_size = Vector2(100, 25)
+custom_minimum_size = Vector2(180, 25)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_uk1on")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_1kjoe")
 theme_override_styles/hover = SubResource("StyleBoxTexture_f1ug6")
 text = "魔法药水"
-text_overrun_behavior = 3
+clip_text = false
+text_overrun_behavior = 0
+autowrap_mode = 0
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]

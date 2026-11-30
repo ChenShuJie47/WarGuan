@@ -295,29 +295,6 @@ metadata/_custom_type_script = "uid://b8fn8fsjkwhah"
 [node name="RaceStart" type="Marker2D" parent="RaceTrack/Stage5"]
 position = Vector2(-624, -784)
 
-[node name="Props" type="Node2D" parent="."]
-
-[node name="Sign" parent="Props" instance=ExtResource("23_pdbto")]
-position = Vector2(-1464, 1136)
-interact_once = true
-
-[node name="RaceTimeBoard" parent="Props" instance=ExtResource("21_lwcrw")]
-position = Vector2(-1128, 1072)
-
-[node name="DynamicCheckpoints" type="Node2D" parent="."]
-
-[node name="1" parent="DynamicCheckpoints" instance=ExtResource("24_jugyu")]
-position = Vector2(-1552, 1120)
-checkpoint_id = "1"
-belongs_to_room = "GrassLand18"
-
-[node name="Doors" type="Node2D" parent="."]
-
-[node name="gl12gl18" parent="Doors" instance=ExtResource("25_01e66")]
-position = Vector2(-1640, 1120)
-door_id = "gl12gl18"
-target_room_id = "GrassLand12"
-
 [node name="Cameras" type="Node2D" parent="."]
 
 [node name="CameraLimitZone" parent="Cameras" instance=ExtResource("29_7nl56")]
@@ -343,3 +320,26 @@ scale = Vector2(8, 6)
 [node name="CameraLimitZone6" parent="Cameras" instance=ExtResource("29_7nl56")]
 position = Vector2(-416, -848)
 scale = Vector2(14, 5)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Sign" parent="Props" instance=ExtResource("23_pdbto")]
+position = Vector2(-1464, 1136)
+interact_once = true
+
+[node name="RaceTimeBoard" parent="Props" instance=ExtResource("21_lwcrw")]
+position = Vector2(-1128, 1072)
+
+[node name="DynamicCheckpoints" type="Node2D" parent="."]
+
+[node name="1" parent="DynamicCheckpoints" instance=ExtResource("24_jugyu")]
+position = Vector2(-1552, 1120)
+checkpoint_id = "1"
+belongs_to_room = "GrassLand18"
+
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="gl15gl18" parent="Doors" instance=ExtResource("25_01e66")]
+position = Vector2(-1640, 1120)
+door_id = "gl15gl18"
+target_room_id = "GrassLand15"

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://d3ldmf8ml4e0s"
+path="res://.godot/imported/CrimsonSister.dialogue-a63619bef0522acba6754de85935a50c.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/NPCs/CrimsonSister.dialogue"
+dest_files=["res://.godot/imported/CrimsonSister.dialogue-a63619bef0522acba6754de85935a50c.tres"]
+
+[params]
+
+defaults=true

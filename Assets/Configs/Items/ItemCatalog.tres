@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="ItemCatalog" load_steps=36 format=3 uid="uid://dmh7q0f6yiqb8"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ItemCatalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://Scripts/Resources/ItemData.gd" id="2_data"]
+[ext_resource type="Texture2D" uid="uid://cwh1gwfexepw4" path="res://Assets/Textures/Instances/JumpBoxs/1.png" id="3_icons"]
+[ext_resource type="Resource" uid="uid://sqa0og83b24p" path="res://Assets/Configs/Items/Definitions/key_super.tres" id="5_key_super"]
+[ext_resource type="Resource" uid="uid://ddj0ys4h3ema" path="res://Assets/Configs/Items/Definitions/odd_pearl.tres" id="6_odd_pearl"]
+[ext_resource type="Resource" uid="uid://byqrag1rq5vku" path="res://Assets/Configs/Items/Definitions/cat_claw.tres" id="7_cat_claw"]
+[ext_resource type="Resource" uid="uid://bjyqtl2esaprg" path="res://Assets/Configs/Items/Definitions/quest_glowing_bead.tres" id="8_bead"]
+[ext_resource type="Resource" uid="uid://dbwpdbyoq4dxu" path="res://Assets/Configs/Items/Definitions/relic_believers_rune.tres" id="9_rune"]
+[ext_resource type="Resource" uid="uid://b5blnjlkltgyy" path="res://Assets/Configs/Items/Definitions/relic_believer_note.tres" id="10_note"]
+[ext_resource type="Resource" uid="uid://d2pe4715vhw7t" path="res://Assets/Configs/Items/Definitions/relic_miracle_medal.tres" id="11_medal"]
+[ext_resource type="Resource" path="res://Assets/Configs/Items/Definitions/health_upgrade.tres" id="12_health"]
+[ext_resource type="Resource" path="res://Assets/Configs/Items/Definitions/quest_wind_heart.tres" id="13_wind_heart"]
+[ext_resource type="Resource" path="res://Assets/Configs/Items/Definitions/quest_giant_bird_egg.tres" id="14_giant_egg"]
+[ext_resource type="Resource" path="res://Assets/Configs/Items/Definitions/quest_red_flower.tres" id="15_red_flower"]
+[ext_resource type="Resource" path="res://Assets/Configs/Items/Definitions/quest_red_gift_box.tres" id="16_gift_box"]
+[ext_resource type="Resource" path="res://Assets/Configs/Items/Definitions/floral_red_scarf.tres" id="17_red_scarf"]
+[ext_resource type="Resource" path="res://Assets/Configs/Items/Definitions/divine_crimson_token.tres" id="18_crimson_token"]
+
+[sub_resource type="AtlasTexture" id="Atlas_key_super"]
+atlas = ExtResource("3_icons")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="Resource" id="ItemData_dash"]
+script = ExtResource("2_data")
+id = "dash"
+display_name = "冲刺"
+icon = SubResource("Atlas_key_super")
+description = "能力收集品：冲刺。"
+region = "草原"
+
+[sub_resource type="AtlasTexture" id="Atlas_bead"]
+atlas = ExtResource("3_icons")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="Resource" id="ItemData_double_jump"]
+script = ExtResource("2_data")
+id = "double_jump"
+display_name = "二段跳"
+icon = SubResource("Atlas_bead")
+description = "能力收集品：二段跳。"
+region = "草原"
+
+[sub_resource type="AtlasTexture" id="Atlas_odd_pearl"]
+atlas = ExtResource("3_icons")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="Resource" id="ItemData_glide"]
+script = ExtResource("2_data")
+id = "glide"
+display_name = "滑翔"
+icon = SubResource("Atlas_odd_pearl")
+description = "能力收集品：滑翔。"
+region = "草原"
+
+[sub_resource type="AtlasTexture" id="Atlas_cat_claw"]
+atlas = ExtResource("3_icons")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="Resource" id="ItemData_black_dash"]
+script = ExtResource("2_data")
+id = "black_dash"
+display_name = "暗影冲刺"
+icon = SubResource("Atlas_cat_claw")
+description = "能力收集品：暗影冲刺。"
+region = "草原"
+
+[sub_resource type="AtlasTexture" id="Atlas_rune"]
+atlas = ExtResource("3_icons")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="Resource" id="ItemData_super_dash"]
+script = ExtResource("2_data")
+id = "super_dash"
+display_name = "超级冲刺"
+icon = SubResource("Atlas_rune")
+description = "能力收集品：超级冲刺。"
+region = "草原"
+
+[sub_resource type="AtlasTexture" id="Atlas_note"]
+atlas = ExtResource("3_icons")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="Resource" id="ItemData_backstep"]
+script = ExtResource("2_data")
+id = "backstep"
+display_name = "后撤步"
+icon = SubResource("Atlas_note")
+description = "能力收集品：后撤步。"
+region = "草原"
+
+[sub_resource type="AtlasTexture" id="Atlas_medal"]
+atlas = ExtResource("3_icons")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="Resource" id="ItemData_vertical_dash"]
+script = ExtResource("2_data")
+id = "vertical_dash"
+display_name = "垂直冲刺"
+icon = SubResource("Atlas_medal")
+description = "能力收集品：垂直冲刺。"
+region = "雪山"
+
+[sub_resource type="AtlasTexture" id="Atlas_water_breath"]
+atlas = ExtResource("3_icons")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="Resource" id="ItemData_map"]
+script = ExtResource("2_data")
+id = "map"
+display_name = "地图"
+icon = SubResource("Atlas_water_breath")
+description = "可以在野外查看已探索的区域。"
+region = "草原"
+
+[sub_resource type="Resource" id="ItemData_key_small"]
+script = ExtResource("2_data")
+id = "key_small"
+display_name = "旧钥匙"
+icon = SubResource("Atlas_key_super")
+description = "可以打开一扇普通锁。"
+category = 3
+max_stack = 999
+is_unique = false
+region = "城镇"
+
+[sub_resource type="Resource" id="ItemData_relic_ancient"]
+script = ExtResource("2_data")
+id = "relic_ancient"
+display_name = "远古碎片"
+icon = SubResource("Atlas_rune")
+description = "来自旧时代的遗物，商人可能会收购。"
+category = 2
+max_stack = 999
+is_unique = false
+sell_price = 25
+region = "草原"
+
+[resource]
+script = ExtResource("1_catalog")
+items = Array[ExtResource("2_data")]([SubResource("ItemData_dash"), SubResource("ItemData_double_jump"), SubResource("ItemData_glide"), SubResource("ItemData_black_dash"), SubResource("ItemData_super_dash"), SubResource("ItemData_backstep"), SubResource("ItemData_vertical_dash"), SubResource("ItemData_map"), ExtResource("6_odd_pearl"), ExtResource("7_cat_claw"), SubResource("ItemData_key_small"), ExtResource("5_key_super"), SubResource("ItemData_relic_ancient"), ExtResource("9_rune"), ExtResource("10_note"), ExtResource("11_medal"), ExtResource("8_bead"), ExtResource("12_health"), ExtResource("13_wind_heart"), ExtResource("14_giant_egg"), ExtResource("15_red_flower"), ExtResource("16_gift_box"), ExtResource("17_red_scarf"), ExtResource("18_crimson_token")])

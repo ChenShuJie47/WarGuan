@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://cytmqowp6nqi7"]
+[gd_scene load_steps=27 format=4 uid="uid://cytmqowp6nqi7"]
 
 [ext_resource type="Script" uid="uid://driejj5w0waqn" path="res://Scripts/GameScenes/Room.gd" id="1_5yqw6"]
 [ext_resource type="AudioStream" uid="uid://bs0ucop4s2m8h" path="res://Assets/Audios/BGM/节奏梦幻.ogg" id="2_nji43"]
@@ -17,6 +17,10 @@
 [ext_resource type="TileSet" uid="uid://ctktjcqwotds1" path="res://Assets/Textures/Tiles/GrassLand/Tres/草原隐藏瓦片集.tres" id="13_27t7p"]
 [ext_resource type="AudioStream" uid="uid://bm8l08hel60oa" path="res://Assets/Audios/SFX/Instances/存档点交互.wav" id="13_sg836"]
 [ext_resource type="PackedScene" uid="uid://ctgxsaoq0vrlk" path="res://Scenes/Instances/Platforms/Platform.tscn" id="16_27t7p"]
+[ext_resource type="PackedScene" uid="uid://ckxuldd8drbk5" path="res://Scenes/Instances/Items/GlowingBeadPickup.tscn" id="16_nrvjb"]
+[ext_resource type="PackedScene" uid="uid://bidgmuw4iachm" path="res://Scenes/Instances/Chests/Chest.tscn" id="17_7w18u"]
+[ext_resource type="Resource" uid="uid://bdn0lsqnlv2ly" path="res://Assets/Configs/Chests/GrassLand3BelieversChestLoot.tres" id="18_7w18u"]
+[ext_resource type="Resource" uid="uid://b1pvdan43qhod" path="res://Assets/Configs/Chests/C_ChestAppearance.tres" id="19_1kchy"]
 [ext_resource type="PackedScene" uid="uid://ck7fy1kuqx8h0" path="res://Scenes/Instances/Props/MechanismGate.tscn" id="19_do46g"]
 [ext_resource type="PackedScene" uid="uid://oorimac8h2bw" path="res://Scenes/Instances/Props/Sign.tscn" id="19_q2ntn"]
 [ext_resource type="Resource" uid="uid://dkv5btt45qmcb" path="res://Assets/Dialogues/Signs/gl3Sign.dialogue" id="20_nrvjb"]
@@ -123,6 +127,18 @@ end_offset = Vector2(-360, 0)
 [node name="Platform2" parent="Platforms" instance=ExtResource("16_27t7p")]
 position = Vector2(-256, 488)
 end_offset = Vector2(360, 0)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="GlowingBeadPickup5" parent="Items" instance=ExtResource("16_nrvjb")]
+position = Vector2(206, 284)
+
+[node name="BelieversChest" parent="Items" instance=ExtResource("17_7w18u")]
+position = Vector2(512, 234)
+chest_id = "GrassLand3_believers_chest"
+room_id = "GrassLand3"
+loot_table = ExtResource("18_7w18u")
+appearance = ExtResource("19_1kchy")
 
 [node name="Props" type="Node2D" parent="."]
 

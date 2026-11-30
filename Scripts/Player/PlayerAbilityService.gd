@@ -12,7 +12,8 @@ static func get_ability_status(player: Node) -> Dictionary:
 		"black_dash": player.black_dash_unlocked,
 		"wall_grip": player.wall_grip_unlocked,
 		"backstep": player.backstep_unlocked,
-		"vertical_dash": player.vertical_dash_unlocked
+		"vertical_dash": player.vertical_dash_unlocked,
+		"water_breath": player.water_breathing
 	}
 
 static func set_abilities_from_save(player: Node, abilities: Dictionary) -> void:
@@ -23,6 +24,7 @@ static func set_abilities_from_save(player: Node, abilities: Dictionary) -> void
 	player.wall_grip_unlocked = abilities.get("wall_grip", false)
 	player.backstep_unlocked = abilities.get("backstep", false)
 	player.vertical_dash_unlocked = abilities.get("vertical_dash", false)
+	player.set_water_breathing(abilities.get("water_breath", false))
 
 static func enter_sleep_state(player: Node) -> void:
 	player.velocity = Vector2.ZERO

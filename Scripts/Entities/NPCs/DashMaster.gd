@@ -14,6 +14,7 @@ func _ready():
 	_play_default_idle()
 
 func _start_interaction():
+	owns_dialogue = true
 	var player = get_tree().get_first_node_in_group("player")
 	var task_manager = get_node_or_null("/root/TaskManager")
 	
@@ -28,6 +29,8 @@ func _start_interaction():
 			play_animation(talk_animation)
 	
 	var dialogue_count = TaskManager.get_npc_dialogue_count(npc_id)
+	if dialogue_count == 0:
+		_grant_dash_ability(player)
 	
 	if not balloon_scene:
 		push_error("Master: balloon_scene 未配置！请在 Inspector 中拖拽 MyBalloon.tscn")
@@ -39,13 +42,14 @@ func _start_interaction():
 	
 	if dialogue_count == 0:
 		balloon.start(dialogue_resource, "first_meeting", [])
-	elif dialogue_count == 1:
-		# 授予冲刺能力
-		_grant_dash_ability(player)
-		balloon.start(dialogue_resource, "second_meeting", [])
+	elif TaskManager.is_quest_completed("dash_master_beads"):
+		balloon.start(dialogue_resource, "quest_completed", [])
+	elif TaskManager.is_quest_ready_to_turn_in("dash_master_beads"):
+		balloon.start(dialogue_resource, "quest_ready", [])
+	elif TaskManager.is_quest_active("dash_master_beads"):
+		balloon.start(dialogue_resource, "quest_progress", [])
 	else:
-		# 后续：直接结束
-		balloon.start(dialogue_resource, "no_more_teachings", [])
+		balloon.start(dialogue_resource, "offer_again", [])
 	
 	if task_manager:
 		task_manager.record_npc_dialogue(npc_id)
@@ -60,6 +64,8 @@ func _grant_dash_ability(player):
 
 
 func _on_dialogue_ended():
+	if not owns_dialogue:
+		return
 	await get_tree().process_frame
 	super._on_dialogue_ended()
 	_play_default_idle()
